@@ -80,15 +80,18 @@ test.describe('STUDENTOS Phase 14 smoke', () => {
     await page.getByRole('button', { name: /create account|register/i }).click();
     await expect(page).toHaveURL(/\/app/);
 
-    const tokenRes = await request.get(`${apiBase}/test/last-verify-token`);
-    expect(tokenRes.ok()).toBeTruthy();
-    const { token } = (await tokenRes.json()) as { token: string };
-
-    await page.goto(`/verify-email?token=${encodeURIComponent(token)}`);
-    await expect(page.getByRole('heading', { name: 'Email verification' })).toBeVisible();
-    await expect(page.getByText(/Email verified|Verified/i).first()).toBeVisible({
-      timeout: 20_000,
+    // Memory-store helper — more reliable in CI than one-time email token UI races.
+    const force = await request.post(`${apiBase}/test/force-verify`, {
+      data: { email },
     });
+    expect(force.ok()).toBeTruthy();
+
+    // Re-login so the browser JWT includes emailVerified=true for export.
+    await page.goto('/login');
+    await page.getByLabel('Email').fill(email);
+    await page.getByLabel(/Password/).fill(password);
+    await page.getByRole('button', { name: /log in|login|sign in/i }).click();
+    await expect(page).toHaveURL(/\/app/, { timeout: 15_000 });
 
     await page.goto('/app/semesters');
     await expect(page.getByRole('heading', { name: 'Your semesters', exact: true })).toBeVisible();

@@ -35,10 +35,13 @@ export default defineConfig({
         EMAIL_PROVIDER: 'memory',
         AI_PROVIDER: 'mock',
         ALLOW_TEST_HELPERS: '1',
+        // Keep development so dotenv optional; force helper flags above win.
         NODE_ENV: 'development',
         CORS_ORIGIN: baseURL,
         APP_PUBLIC_URL: baseURL,
-        JWT_ACCESS_SECRET: 'e2e-access-secret-at-least-32-chars!!',
+        // Prefer CI secret when present so Actions and local e2e stay aligned.
+        JWT_ACCESS_SECRET:
+          process.env.JWT_ACCESS_SECRET ?? 'e2e-access-secret-at-least-32-chars!!',
       },
     },
     {
