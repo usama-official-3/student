@@ -360,7 +360,7 @@ export async function renderBoardCanvas(
 }
 
 function safeFilename(title: string, ext: string) {
-  const base = title.trim().replace(/[^\w\-]+/g, '_').replace(/_+/g, '_').slice(0, 60) || 'board';
+  const base = title.trim().replace(/[^\w-]+/g, '_').replace(/_+/g, '_').slice(0, 60) || 'board';
   return `${base}.${ext}`;
 }
 

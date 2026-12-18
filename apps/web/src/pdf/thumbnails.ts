@@ -179,12 +179,23 @@ export async function extractEmbeddedImagesFromPdf(
         const name = typeof args?.[0] === 'string' ? args[0] : null;
         if (!name) continue;
 
-        const img = await new Promise<any>((resolve) => {
+        type PdfImageObj = {
+          width: number;
+          height: number;
+          data?: Uint8ClampedArray | Uint8Array;
+          kind?: number;
+        };
+        type ObjStore = {
+          has?: (n: string) => boolean;
+          get: (n: string, cb: (v: PdfImageObj | null) => void) => void;
+        };
+
+        const img = await new Promise<PdfImageObj | null>((resolve) => {
           try {
-            if (typeof (page.objs as { has?: (n: string) => boolean }).has === 'function') {
-              if (!(page.objs as { has: (n: string) => boolean }).has(name)) {
-                const common = (pdf as { commonObjs?: { has?: (n: string) => boolean; get: Function } })
-                  .commonObjs;
+            const objs = page.objs as ObjStore;
+            if (typeof objs.has === 'function') {
+              if (!objs.has(name)) {
+                const common = (pdf as { commonObjs?: ObjStore }).commonObjs;
                 if (common?.has?.(name)) {
                   common.get(name, resolve);
                   return;
@@ -193,7 +204,7 @@ export async function extractEmbeddedImagesFromPdf(
                 return;
               }
             }
-            page.objs.get(name, (v: unknown) => resolve(v));
+            objs.get(name, (v) => resolve(v));
           } catch {
             resolve(null);
           }

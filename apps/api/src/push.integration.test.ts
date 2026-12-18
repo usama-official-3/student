@@ -143,7 +143,7 @@ describe('Push API integration', () => {
     const pushStore = createMemoryPushSubscriptionStore();
     resetPushSubscriptionStoreForTests(pushStore);
 
-    const session = await register('delete-push@example.com');
+    await register('delete-push@example.com');
     await verifyLatest();
     const login = await request(app).post('/api/v1/auth/login').send({
       email: 'delete-push@example.com',

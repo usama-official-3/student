@@ -27,7 +27,7 @@ export async function ensureUploadsDir(subdir: string): Promise<string> {
 }
 
 export function sanitizeFileName(name: string): string {
-  const base = path.basename(name).replace(/[^\w.\-]+/g, '_').slice(0, 120);
+  const base = path.basename(name).replace(/[^\w.-]+/g, '_').slice(0, 120);
   return base || 'file';
 }
 

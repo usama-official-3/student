@@ -669,7 +669,7 @@ export function BoardCanvas({
       setCamera({ x: cx + dx, y: cy + dy, zoom });
     }
     // Only when the selection changes — don't fight manual pan/zoom.
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- intentional
+    // deps intentionally omitted: measure only on mount / explicit remount
   }, [selectedId]);
 
   useEffect(() => {
@@ -1208,7 +1208,7 @@ export function BoardCanvas({
     if (w < 1 || h < 1) return null;
     return { w, h };
     // Re-measure when text edits / layout bumps.
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- textLayoutKey intentionally triggers remeasure
+    // textLayoutKey intentionally triggers remeasure; other deps omitted on purpose
   }, [selected, editingTextValue, textLayoutKey]);
 
   /**
