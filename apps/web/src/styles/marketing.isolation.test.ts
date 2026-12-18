@@ -32,7 +32,9 @@ describe('marketing Futura isolation (Phase 0)', () => {
     // (covers multi-line :where(.landing-…) lists under .marketing-shell).
     const unscoped: string[] = [];
     for (const match of futura.matchAll(/(^|})\s*([^{]+)\{/g)) {
-      const selectors = match[2].replace(/\s+/g, ' ').trim();
+      const raw = match[2];
+      if (!raw) continue;
+      const selectors = raw.replace(/\s+/g, ' ').trim();
       if (!selectors.includes('.landing-')) continue;
       if (!selectors.includes('.marketing-shell')) {
         unscoped.push(selectors.slice(0, 160));
