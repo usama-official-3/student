@@ -22,6 +22,10 @@ jobs:
           cache: npm
       - name: Install
         run: npm install
+      - name: Prepare shared + Prisma client
+        run: |
+          npm run build -w @studentos/shared
+          npm run prisma:generate -w @studentos/api
       - name: Lint
         run: npm run lint
       - name: Typecheck
