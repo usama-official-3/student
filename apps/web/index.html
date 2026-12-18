@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="STUDENTOS helps university students manage courses, grades, attendance, and adaptive study plans."
+    />
+    <meta name="theme-color" content="#0d9488" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="StudentOS" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="application-name" content="StudentOS" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>STUDENTOS</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="mask-icon" href="/icons/icon.svg" color="#0d9488" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@500&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var mode = 'system';
+          var paletteId = 'clarity-teal';
+          var prefRaw = localStorage.getItem('studentos.theme');
+          if (prefRaw) {
+            var pref = JSON.parse(prefRaw);
+            if (pref && (pref.mode === 'light' || pref.mode === 'dark' || pref.mode === 'system')) {
+              mode = pref.mode;
+            }
+            if (pref && typeof pref.paletteId === 'string') paletteId = pref.paletteId;
+            if (pref && pref.custom) {
+              var c = pref.custom;
+              var rootStyle = document.documentElement.style;
+              if (c.background) rootStyle.setProperty('--background', c.background);
+              if (c.surface) rootStyle.setProperty('--surface', c.surface);
+              if (c.border) rootStyle.setProperty('--border', c.border);
+              if (c.primary) rootStyle.setProperty('--primary', c.primary);
+              if (c.accent) rootStyle.setProperty('--accent', c.accent);
+            }
+          } else {
+            var legacy = localStorage.getItem('studentos.themeMode');
+            if (legacy === 'light' || legacy === 'dark' || legacy === 'system') mode = legacy;
+          }
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = mode === 'dark' || (mode === 'system' && prefersDark) ? 'dark' : 'light';
+          document.documentElement.classList.add(resolved);
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.dataset.themeMode = mode;
+          document.documentElement.dataset.palette = paletteId;
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) {
+            themeMeta.setAttribute('content', resolved === 'dark' ? '#0b1220' : '#0d9488');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('light');
+        }
+      })();
+    </script>
+    <style>
+      html.boot-splash body {
+        margin: 0;
+        min-height: 100dvh;
+        background: #eef2f7;
+      }
+      html.boot-splash.dark body {
+        background: #0b1220;
+      }
+      html.boot-splash #root:empty::before {
+        content: 'StudentOS';
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-family: Fraunces, Georgia, serif;
+        font-size: 1.35rem;
+        letter-spacing: 0.02em;
+        color: #0d9488;
+        background: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      document.documentElement.classList.add('boot-splash');
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

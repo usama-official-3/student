@@ -1,0 +1,506 @@
+// Phase 2 auth schema — standard MySQL (D3 vendor open).
+// Prefer providers that support `prisma migrate`.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String    @id @default(cuid())
+  email           String    @unique @db.VarChar(255)
+  passwordHash    String    @map("password_hash") @db.VarChar(255)
+  displayName     String?   @map("display_name") @db.VarChar(120)
+  emailVerifiedAt DateTime? @map("email_verified_at")
+  timezone        String    @default("Asia/Dhaka") @db.VarChar(64)
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  deletedAt       DateTime? @map("deleted_at")
+
+  settings                 UserSettings?
+  refreshTokens            RefreshToken[]
+  passwordResetTokens      PasswordResetToken[]
+  emailVerificationTokens  EmailVerificationToken[]
+  semesters                Semester[]
+  courses                  Course[]
+  assessments              Assessment[]
+  attendanceRecords        AttendanceRecord[]
+  attendanceSessions       AttendanceSession[]
+  assignments              Assignment[]
+  examinations             Examination[]
+  lectureNotes             LectureNote[]
+  quizzes                  Quiz[]
+  quizAttempts             QuizAttempt[]
+  topicScores              TopicScore[]
+  studyPlans               StudyPlan[]
+  studySessions            StudySession[]
+  recommendationLogs       RecommendationLog[]
+  boards                   Board[]
+  boardAssets              BoardAsset[]
+  notifications            Notification[]
+  pushSubscriptions        PushSubscription[]
+
+  @@index([deletedAt])
+  @@map("users")
+}
+
+model Semester {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  name      String   @db.VarChar(120)
+  startDate DateTime @map("start_date") @db.Date
+  endDate   DateTime @map("end_date") @db.Date
+  isActive  Boolean  @default(false) @map("is_active")
+  status    String   @default("active") @db.VarChar(16)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courses Course[]
+
+  @@index([userId])
+  @@index([userId, isActive])
+  @@map("semesters")
+}
+
+model Course {
+  id                   String   @id @default(cuid())
+  userId               String   @map("user_id")
+  semesterId           String   @map("semester_id")
+  code                 String   @db.VarChar(32)
+  name                 String   @db.VarChar(200)
+  credits              Decimal  @db.Decimal(4, 2)
+  color                String?  @db.VarChar(32)
+  status               String   @default("active") @db.VarChar(16)
+  gradingOverrideJson  Json?    @map("grading_override_json")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  user                User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  semester            Semester            @relation(fields: [semesterId], references: [id], onDelete: Restrict)
+  assessments         Assessment[]
+  attendanceRecord    AttendanceRecord?
+  attendanceSessions  AttendanceSession[]
+  assignments         Assignment[]
+  examinations        Examination[]
+  lectureNotes        LectureNote[]
+  quizzes             Quiz[]
+  topicScores         TopicScore[]
+  studySessions       StudySession[]
+  boards              Board[]
+
+  @@index([userId, semesterId])
+  @@index([userId, code])
+  @@map("courses")
+}
+
+model Assessment {
+  id           String    @id @default(cuid())
+  userId       String    @map("user_id")
+  courseId     String    @map("course_id")
+  title        String    @db.VarChar(200)
+  type         String    @db.VarChar(32)
+  weightPct    Decimal   @map("weight_pct") @db.Decimal(5, 2)
+  maxScore     Decimal   @map("max_score") @db.Decimal(8, 2)
+  score        Decimal?  @db.Decimal(8, 2)
+  gradeLabel   String?   @map("grade_label") @db.VarChar(16)
+  gradePoints  Decimal?  @map("grade_points") @db.Decimal(4, 2)
+  isExcluded   Boolean   @default(false) @map("is_excluded")
+  dueAt        DateTime? @map("due_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([userId, courseId])
+  @@map("assessments")
+}
+
+model AttendanceRecord {
+  id              String   @id @default(cuid())
+  userId          String   @map("user_id")
+  courseId        String   @unique @map("course_id")
+  classesHeld     Int      @map("classes_held")
+  classesAttended Int      @map("classes_attended")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("attendance_records")
+}
+
+model AttendanceSession {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  courseId    String   @map("course_id")
+  sessionDate DateTime @map("session_date") @db.Date
+  status      String   @db.VarChar(16)
+  note        String?  @db.VarChar(500)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([userId, courseId])
+  @@map("attendance_sessions")
+}
+
+model Assignment {
+  id                String    @id @default(cuid())
+  userId            String    @map("user_id")
+  courseId          String    @map("course_id")
+  title             String    @db.VarChar(200)
+  description       String?   @db.VarChar(2000)
+  dueAt             DateTime  @map("due_at")
+  estimatedMinutes  Int       @map("estimated_minutes")
+  priority          String    @db.VarChar(16)
+  status            String    @default("todo") @db.VarChar(16)
+  completedAt       DateTime? @map("completed_at")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  boards Board[]
+
+  @@index([userId, dueAt])
+  @@index([userId, status])
+  @@map("assignments")
+}
+
+model Examination {
+  id          String    @id @default(cuid())
+  userId      String    @map("user_id")
+  courseId    String    @map("course_id")
+  title       String    @db.VarChar(200)
+  startsAt    DateTime  @map("starts_at")
+  endsAt      DateTime? @map("ends_at")
+  location    String?   @db.VarChar(200)
+  prepMinutes Int       @default(0) @map("prep_minutes")
+  prepStatus  String    @default("not_started") @map("prep_status") @db.VarChar(16)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([userId, startsAt])
+  @@map("examinations")
+}
+
+model LectureNote {
+  id           String   @id @default(cuid())
+  userId       String   @map("user_id")
+  courseId     String?  @map("course_id")
+  title        String   @db.VarChar(200)
+  contentText  String   @map("content_text") @db.MediumText
+  topicTagsJson Json    @default("[]") @map("topic_tags_json")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course  Course? @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  quizzes Quiz[]
+
+  @@index([userId, updatedAt])
+  @@index([userId, courseId])
+  @@map("lecture_notes")
+}
+
+model Quiz {
+  id            String   @id @default(cuid())
+  userId        String   @map("user_id")
+  lectureNoteId String  @map("lecture_note_id")
+  courseId      String?  @map("course_id")
+  title         String   @db.VarChar(200)
+  provider      String   @db.VarChar(32)
+  model         String   @db.VarChar(64)
+  promptVersion String   @map("prompt_version") @db.VarChar(32)
+  status        String   @default("ready") @db.VarChar(16)
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lectureNote LectureNote     @relation(fields: [lectureNoteId], references: [id], onDelete: Cascade)
+  course      Course?         @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  questions   QuizQuestion[]
+  attempts    QuizAttempt[]
+
+  @@index([userId, createdAt])
+  @@index([lectureNoteId])
+  @@map("quizzes")
+}
+
+model QuizQuestion {
+  id           String @id @default(cuid())
+  quizId       String @map("quiz_id")
+  ordinal      Int
+  topic        String @db.VarChar(120)
+  difficulty   String @db.VarChar(16)
+  stem         String @db.Text
+  optionsJson  Json   @map("options_json")
+  correctIndex Int    @map("correct_index")
+  explanation  String @db.Text
+
+  quiz    Quiz            @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  answers AttemptAnswer[]
+
+  @@index([quizId, ordinal])
+  @@map("quiz_questions")
+}
+
+model QuizAttempt {
+  id           String    @id @default(cuid())
+  userId       String    @map("user_id")
+  quizId       String    @map("quiz_id")
+  startedAt    DateTime  @default(now()) @map("started_at")
+  completedAt  DateTime? @map("completed_at")
+  scorePct     Decimal?  @map("score_pct") @db.Decimal(5, 2)
+  correctCount Int?      @map("correct_count")
+  totalCount   Int?      @map("total_count")
+
+  user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quiz    Quiz            @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  answers AttemptAnswer[]
+
+  @@index([userId, completedAt])
+  @@index([quizId])
+  @@map("quiz_attempts")
+}
+
+model AttemptAnswer {
+  id            String  @id @default(cuid())
+  attemptId     String  @map("attempt_id")
+  questionId    String  @map("question_id")
+  selectedIndex Int?    @map("selected_index")
+  isCorrect     Boolean @default(false) @map("is_correct")
+
+  attempt  QuizAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question QuizQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionId])
+  @@map("attempt_answers")
+}
+
+model TopicScore {
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  courseId   String?  @map("course_id")
+  topic      String   @db.VarChar(120)
+  attempts   Int      @default(0)
+  correct    Int      @default(0)
+  masteryPct Decimal  @default(0) @map("mastery_pct") @db.Decimal(5, 2)
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course? @relation(fields: [courseId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, courseId, topic])
+  @@index([userId, masteryPct])
+  @@map("topic_scores")
+}
+
+model StudyPlan {
+  id                String   @id @default(cuid())
+  userId            String   @map("user_id")
+  weekStart         DateTime @map("week_start") @db.Date
+  generatedAt       DateTime @default(now()) @map("generated_at")
+  algorithmVersion  String   @map("algorithm_version") @db.VarChar(32)
+  userEdited        Boolean  @default(false) @map("user_edited")
+
+  user     User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions StudySession[]
+
+  @@index([userId, weekStart])
+  @@map("study_plans")
+}
+
+model StudySession {
+  id               String  @id @default(cuid())
+  planId           String  @map("plan_id")
+  userId           String  @map("user_id")
+  courseId         String? @map("course_id")
+  title            String  @db.VarChar(200)
+  topic            String? @db.VarChar(120)
+  scheduledDate    DateTime @map("scheduled_date") @db.Date
+  startMinute      Int     @map("start_minute")
+  durationMinutes  Int     @map("duration_minutes")
+  priorityScore    Decimal @map("priority_score") @db.Decimal(10, 4)
+  source           String  @default("auto") @db.VarChar(16)
+  status           String  @default("planned") @db.VarChar(16)
+  sortOrder        Int     @map("sort_order")
+
+  plan   StudyPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  user   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course?   @relation(fields: [courseId], references: [id], onDelete: SetNull)
+
+  @@index([planId, sortOrder])
+  @@index([userId, scheduledDate])
+  @@map("study_sessions")
+}
+
+model RecommendationLog {
+  id            String   @id @default(cuid())
+  userId        String   @map("user_id")
+  factsJson     Json     @map("facts_json")
+  outputJson    Json     @map("output_json")
+  provider      String   @db.VarChar(32)
+  model         String   @db.VarChar(64)
+  promptVersion String   @map("prompt_version") @db.VarChar(32)
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("recommendation_logs")
+}
+
+model UserSettings {
+  userId                   String   @id @map("user_id")
+  gradeScaleJson           Json     @default("{}") @map("grade_scale_json")
+  attendanceThresholdPct   Decimal  @default(75.00) @map("attendance_threshold_pct") @db.Decimal(5, 2)
+  gpaPolicyJson            Json     @default("{}") @map("gpa_policy_json")
+  themeMode                String   @default("system") @map("theme_mode") @db.VarChar(16)
+  themePaletteId           String   @default("clarity-teal") @map("theme_palette_id") @db.VarChar(64)
+  themeCustomJson          Json?    @map("theme_custom_json")
+  dashboardPrefsJson       Json?    @map("dashboard_prefs_json")
+  studyHoursPerDay         Decimal  @default(2.00) @map("study_hours_per_day") @db.Decimal(4, 2)
+  updatedAt                DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_settings")
+}
+
+model RefreshToken {
+  id         String    @id @default(cuid())
+  userId     String    @map("user_id")
+  tokenHash  String    @map("token_hash") @db.Char(64)
+  familyId   String    @map("family_id") @db.VarChar(36)
+  expiresAt  DateTime  @map("expires_at")
+  revokedAt  DateTime? @map("revoked_at")
+  replacedBy String?   @map("replaced_by") @db.VarChar(36)
+  userAgent  String?   @map("user_agent") @db.VarChar(255)
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([tokenHash])
+  @@index([familyId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  tokenHash String    @map("token_hash") @db.Char(64)
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([tokenHash])
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+model EmailVerificationToken {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  tokenHash String    @map("token_hash") @db.Char(64)
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([tokenHash])
+  @@index([userId])
+  @@map("email_verification_tokens")
+}
+
+/// Visual study boards (draw / sticky notes / images / PDF attachments).
+model Board {
+  id           String   @id @default(cuid())
+  userId       String   @map("user_id")
+  courseId     String?  @map("course_id")
+  assignmentId String?  @map("assignment_id")
+  title        String   @db.VarChar(200)
+  documentJson Json     @default("{}") @map("document_json")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course     Course?      @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  assignment Assignment?  @relation(fields: [assignmentId], references: [id], onDelete: SetNull)
+  assets     BoardAsset[]
+
+  @@index([userId, updatedAt])
+  @@index([userId, courseId])
+  @@index([userId, assignmentId])
+  @@map("boards")
+}
+
+/// Uploaded files for boards — bytes live on disk; DB keeps metadata + public URL path.
+model BoardAsset {
+  id           String   @id @default(cuid())
+  userId       String   @map("user_id")
+  boardId      String?  @map("board_id")
+  mimeType     String   @map("mime_type") @db.VarChar(120)
+  sizeBytes    Int      @map("size_bytes")
+  storageKey   String   @map("storage_key") @db.VarChar(500)
+  originalName String   @map("original_name") @db.VarChar(255)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  board Board? @relation(fields: [boardId], references: [id], onDelete: SetNull)
+
+  @@index([userId, boardId])
+  @@index([storageKey])
+  @@map("board_assets")
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  type      String    @db.VarChar(64)
+  title     String    @db.VarChar(200)
+  body      String    @db.VarChar(500)
+  href      String?   @db.VarChar(300)
+  dedupeKey String?   @map("dedupe_key") @db.VarChar(160)
+  readAt    DateTime? @map("read_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, dedupeKey])
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+/// Browser Web Push subscription. One row per device endpoint.
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  endpoint  String   @unique @db.VarChar(768)
+  p256dh    String   @db.VarChar(255)
+  auth      String   @db.VarChar(255)
+  userAgent String?  @map("user_agent") @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("push_subscriptions")
+}

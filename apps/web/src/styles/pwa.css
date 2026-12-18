@@ -1,0 +1,410 @@
+/* Phase 1 — PWA install + update surfaces (tokens only) */
+
+.pwa-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  width: min(100% - 1.5rem, 28rem);
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+  background: color-mix(in srgb, var(--surface-elevated) 92%, var(--primary));
+  box-shadow: var(--shadow-2);
+  color: var(--foreground);
+}
+
+.pwa-banner-update {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+}
+
+.pwa-banner-copy {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.pwa-banner-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--primary);
+}
+
+.pwa-banner-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.pwa-banner-desc {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+  line-height: 1.35;
+}
+
+.pwa-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.pwa-install-chip-wrap {
+  position: fixed;
+  z-index: 70;
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .pwa-install-chip-wrap {
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.marketing-nav-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.side-install {
+  margin-bottom: 0.35rem;
+  color: var(--primary);
+}
+
+.pwa-install-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  background: color-mix(in srgb, var(--primary) 18%, var(--surface-elevated));
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-2);
+  cursor: pointer;
+}
+
+.pwa-install-chip:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent) 40%, var(--surface-elevated));
+}
+
+.pwa-handoff {
+  position: fixed;
+  inset: 0;
+  z-index: 10060;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgb(45 212 191 / 18%), transparent 55%),
+    rgb(4 10 18 / 88%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.pwa-handoff-card {
+  width: min(100%, 24rem);
+  padding: 1.75rem 1.5rem 1.35rem;
+  border-radius: 1.25rem;
+  border: 1px solid color-mix(in srgb, #2dd4bf 28%, #334155);
+  background: linear-gradient(165deg, #121a2b 0%, #0a101c 100%);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 45%);
+  color: #e2e8f0;
+  text-align: center;
+}
+
+.pwa-handoff-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-inline: auto;
+  border-radius: 999px;
+  color: #2dd4bf;
+  background: color-mix(in srgb, #2dd4bf 16%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, #2dd4bf 30%, transparent);
+}
+
+.pwa-handoff-title {
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+}
+
+.pwa-handoff-desc {
+  margin: 0.55rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #94a3b8;
+}
+
+.pwa-handoff-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 1.35rem;
+}
+
+.pwa-handoff-actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.pwa-handoff-hint {
+  margin: 1rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #64748b;
+}
+
+.pwa-install-card {
+  position: fixed;
+  z-index: 75;
+  left: 50%;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(100% - 1.5rem, 26rem);
+  box-sizing: border-box;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-2);
+  color: var(--foreground);
+}
+
+.pwa-install-card-head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.pwa-install-card-brand {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-1);
+}
+
+.pwa-install-card-brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pwa-install-card-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pwa-install-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.pwa-install-desc {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted-foreground);
+  line-height: 1.4;
+}
+
+.pwa-install-close {
+  flex-shrink: 0;
+  margin: -0.25rem -0.35rem 0 0;
+}
+
+.pwa-install-steps {
+  margin: var(--space-3) 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--foreground);
+}
+
+.pwa-install-steps li {
+  line-height: 1.35;
+}
+
+.pwa-install-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-4);
+}
+
+.pwa-install-hint {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin: 0;
+  flex: 1 1 12rem;
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+  line-height: 1.35;
+}
+
+.app-page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.push-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.push-settings-status,
+.push-settings-note,
+.push-settings-error {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.push-settings-error {
+  color: var(--danger, #b91c1c);
+}
+
+.push-settings .app-page-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.push-settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.device-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  background: color-mix(in srgb, var(--surface-elevated) 88%, transparent);
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+
+.device-status.is-offline {
+  background: color-mix(in srgb, #b45309 12%, var(--surface-elevated));
+  color: color-mix(in srgb, #9a3412 70%, var(--foreground));
+}
+
+.device-status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.device-status-sync {
+  min-width: 0;
+}
+
+.connection-banner {
+  position: fixed;
+  z-index: 85;
+  left: 50%;
+  top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+  width: min(100% - 1.5rem, 28rem);
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-2);
+}
+
+.connection-banner.is-offline {
+  border-color: color-mix(in srgb, #b45309 40%, var(--border));
+}
+
+.connection-banner.is-online {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+}
+
+.connection-banner-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.connection-banner-desc {
+  margin: 0.15rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.side-status-dot.is-offline {
+  background: #b45309;
+}
+
+.not-found-page .not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.app-error-boundary {
+  margin: 2rem auto;
+  max-width: 32rem;
+}
+
+/* Lift above floating mobile bottom nav */
+@media (max-width: 1023px) {
+  .pwa-banner-update,
+  .pwa-install-card,
+  .pwa-install-chip-wrap,
+  .connection-banner {
+    bottom: auto;
+  }
+
+  .pwa-banner-update,
+  .pwa-install-card,
+  .pwa-install-chip-wrap {
+    bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px));
+  }
+}

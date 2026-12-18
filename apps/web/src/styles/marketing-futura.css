@@ -1,0 +1,2734 @@
+/*
+ * Marketing-only Futura surface.
+ * Isolation rule: every selector must be under `.marketing-shell` (or a keyframe
+ * used only by those selectors). Never target the authenticated app shell / academic UI.
+ * Accents follow STUDENTOS teal→sky→blue identity (tokens.css), not purple SaaS defaults.
+ */
+
+.marketing-shell {
+  --mkt-hover-ms: 40ms;
+  /* Dark defaults — overridden in html.light below so scroll/3D cards follow theme */
+  --fx-bg: #060812;
+  --fx-glass: color-mix(in srgb, #ffffff 8%, transparent);
+  --fx-glass-strong: color-mix(in srgb, #ffffff 12%, transparent);
+  --fx-stroke: color-mix(in srgb, #ffffff 18%, transparent);
+  --fx-text: #f4f7ff;
+  --fx-muted: color-mix(in srgb, var(--primary) 35%, #94a3b8);
+  --fx-accent: var(--primary);
+  --fx-accent-soft: color-mix(in srgb, var(--primary) 70%, #fff);
+  /* Must use --gradient-primary (set by ThemeProvider), not a missing alias */
+  --fx-grad: var(--gradient-primary);
+  --fx-glow: var(--shadow-glow, 0 0 40px color-mix(in srgb, var(--primary) 35%, transparent));
+  --fx-panel: var(--fx-glass);
+  --fx-book-ink: #f8fafc;
+  color: var(--fx-text);
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 20%, color-mix(in srgb, var(--primary) 36%, transparent), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 25%, color-mix(in srgb, var(--primary-mid) 28%, transparent), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 55% 90%, color-mix(in srgb, var(--primary-end) 20%, transparent), transparent 65%),
+    var(--fx-bg);
+}
+
+/* Light mode: same marketing surface, recolored to site light tokens */
+html.light .marketing-shell {
+  --fx-bg: var(--background);
+  --fx-glass: color-mix(in srgb, var(--surface) 88%, transparent);
+  --fx-glass-strong: color-mix(in srgb, var(--surface-elevated) 94%, transparent);
+  --fx-stroke: color-mix(in srgb, var(--border) 90%, transparent);
+  --fx-text: var(--foreground);
+  --fx-muted: var(--muted-foreground);
+  --fx-accent: var(--primary);
+  --fx-accent-soft: color-mix(in srgb, var(--primary) 55%, var(--foreground));
+  --fx-glow: 0 0 36px color-mix(in srgb, var(--primary) 22%, transparent);
+  --fx-panel: color-mix(in srgb, var(--surface) 96%, transparent);
+  --fx-book-ink: var(--foreground);
+  color: var(--fx-text);
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 18%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 62%),
+    radial-gradient(ellipse 50% 40% at 88% 22%, color-mix(in srgb, var(--primary-mid) 14%, transparent), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 50% 92%, color-mix(in srgb, var(--primary-end) 10%, transparent), transparent 70%),
+    var(--background);
+}
+
+html.light .marketing-shell .marketing-topbar-inner {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  border-color: var(--fx-stroke);
+  box-shadow: var(--shadow-1);
+}
+
+html.light .marketing-shell .ambient-orb {
+  opacity: 0.28;
+}
+
+html.light .marketing-shell .marketing-webgl-field {
+  opacity: 0.28;
+}
+
+/* Light mode: kill leftover dark-only paints (hardcoded #111827 / #fff text) */
+html.light .marketing-shell .landing-title-accent {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light .marketing-shell .marketing-nav-links {
+  background: color-mix(in srgb, var(--foreground) 4%, transparent);
+  border-color: color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+html.light .marketing-shell .marketing-nav a:hover,
+html.light .marketing-shell .marketing-nav a.active,
+html.light .marketing-shell .marketing-nav .linkish:hover {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+html.light .marketing-shell .marketing-nav-links a.active {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--primary) 14%, #fff);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+html.light .marketing-shell .marketing-nav.open {
+  background: var(--surface-elevated) !important;
+  color: var(--foreground);
+}
+
+html.light .marketing-shell .marketing-footer {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--muted-foreground);
+}
+
+html.light .marketing-shell .landing-feature-card,
+html.light .marketing-shell .landing-manage-card,
+html.light .marketing-shell .landing-helps-card {
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-1);
+}
+
+html.light .marketing-shell .landing-feature-card h3 {
+  color: var(--foreground);
+}
+
+html.light .marketing-shell .landing-feature-icon {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  box-shadow: none;
+}
+
+html.light .marketing-shell .landing-widget > div,
+html.light .marketing-shell .landing-float,
+html.light .marketing-shell .landing-dash {
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-1);
+}
+
+html.light .marketing-shell .landing-widget-head,
+html.light .marketing-shell .landing-widget-metrics strong,
+html.light .marketing-shell .landing-widget-attendance-row > strong,
+html.light .marketing-shell .landing-float strong,
+html.light .marketing-shell .landing-dash-main h2,
+html.light .marketing-shell .landing-dash-greet,
+html.light .marketing-shell .landing-dash-logo,
+html.light .marketing-shell .landing-ring strong {
+  color: var(--foreground);
+}
+
+html.light .marketing-shell .landing-widget-plan li,
+html.light .marketing-shell .landing-widget-rec,
+html.light .marketing-shell .landing-float p {
+  color: var(--muted-foreground);
+}
+
+html.light .marketing-shell .ai-demo-shell,
+html.light .marketing-shell .ai-demo-stage {
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-1);
+}
+
+html.light .marketing-shell .ai-demo-tab:not(.is-active),
+html.light .marketing-shell .ai-demo-chip:not(.is-active) {
+  background: var(--surface);
+  color: var(--muted-foreground);
+  border-color: var(--border);
+}
+
+html.light .marketing-shell .ai-demo-tab.is-active {
+  color: var(--primary-foreground) !important;
+  background: var(--primary) !important;
+  border-color: transparent !important;
+}
+
+html.light .marketing-shell .ai-demo-chip.is-active,
+html.light .marketing-shell .ai-demo-chip:hover {
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+}
+
+html.light .marketing-shell .ai-demo-bubble-user {
+  background: color-mix(in srgb, var(--primary-end) 12%, var(--surface));
+  color: var(--foreground);
+}
+
+html.light .marketing-shell .ai-demo-bubble-ai {
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+  color: var(--foreground);
+}
+
+html.light .marketing-shell .ai-demo-bubble-label {
+  color: var(--primary);
+}
+
+html.light .marketing-shell .ai-demo-bubble p,
+html.light .marketing-shell .ai-demo-planner-meta strong,
+html.light .marketing-shell .ai-demo-quiz-stem,
+html.light .marketing-shell .ai-demo-schedule div {
+  color: var(--foreground);
+}
+
+html.light .marketing-shell .ai-demo-option {
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+html.light .marketing-shell .landing-avatars span {
+  border-color: var(--surface-elevated);
+}
+
+.marketing-shell .ambient-orb {
+  opacity: 0.5;
+  filter: blur(36px);
+}
+
+.marketing-shell .marketing-topbar {
+  position: sticky;
+  top: 0.85rem;
+  z-index: 30;
+  border: none;
+  border-bottom: none;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  padding-inline: clamp(0.75rem, 3vw, 1.5rem);
+}
+
+.marketing-shell .marketing-topbar-inner {
+  width: min(64rem, 100%);
+  margin-inline: auto;
+  padding: 0.45rem 0.55rem 0.45rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, #94a3b8 22%, transparent);
+  background:
+    linear-gradient(
+      120deg,
+      color-mix(in srgb, #0b1220 92%, #14b8a6) 0%,
+      color-mix(in srgb, #0a101c 94%, transparent) 55%,
+      color-mix(in srgb, #0b1220 90%, #38bdf8) 100%
+    );
+  box-shadow:
+    0 12px 40px rgb(0 0 0 / 38%),
+    inset 0 1px 0 rgb(255 255 255 / 6%);
+  gap: 0.75rem;
+}
+
+.marketing-shell .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--fx-text);
+  letter-spacing: 0.06em;
+  font-size: 1.05rem;
+}
+
+.marketing-shell .brand-mark::before {
+  content: '';
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 0.5rem;
+  background: var(--fx-grad);
+  box-shadow: var(--fx-glow);
+  flex-shrink: 0;
+}
+
+.marketing-shell .marketing-nav {
+  gap: 0.35rem 0.85rem;
+}
+
+.marketing-shell .marketing-nav-links {
+  gap: 0.15rem;
+  padding: 0.15rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #ffffff 4%, transparent);
+  border: 1px solid color-mix(in srgb, #ffffff 6%, transparent);
+}
+
+.marketing-shell .marketing-nav-auth {
+  gap: 0.45rem;
+  padding-left: 0.65rem;
+  margin-left: 0.15rem;
+  border-left: 1px solid color-mix(in srgb, #64748b 35%, transparent);
+}
+
+.marketing-shell .marketing-nav a,
+.marketing-shell .marketing-nav .linkish {
+  color: var(--fx-muted);
+  border-radius: 999px;
+  padding-inline: 0.85rem;
+  min-height: 2.25rem;
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+
+.marketing-shell .marketing-nav-links a::after {
+  display: none;
+}
+
+.marketing-shell .marketing-nav a:hover,
+.marketing-shell .marketing-nav a.active,
+.marketing-shell .marketing-nav .linkish:hover {
+  color: var(--fx-text);
+  background: color-mix(in srgb, #ffffff 10%, transparent);
+}
+
+.marketing-shell .marketing-nav-links a.active {
+  color: #f8fafc;
+  background: color-mix(in srgb, #14b8a6 22%, #111827);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #2dd4bf 28%, transparent);
+}
+
+.marketing-shell .marketing-nav .marketing-nav-login {
+  min-height: 2.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--fx-muted);
+  box-shadow: none;
+  padding-inline: 0.75rem;
+}
+
+.marketing-shell .marketing-nav .marketing-nav-login:hover {
+  color: var(--fx-text);
+  background: color-mix(in srgb, #ffffff 8%, transparent);
+  box-shadow: none;
+}
+
+.marketing-shell .marketing-nav .marketing-nav-install {
+  gap: 0.35rem;
+  border: 1px solid color-mix(in srgb, #2dd4bf 35%, transparent);
+  background: color-mix(in srgb, #14b8a6 12%, transparent);
+  color: #e2e8f0;
+}
+
+.marketing-shell .marketing-nav .marketing-nav-install:hover {
+  border-color: color-mix(in srgb, #2dd4bf 55%, transparent);
+  background: color-mix(in srgb, #14b8a6 20%, transparent);
+  color: #fff;
+}
+
+/* Must beat `.marketing-shell .marketing-nav a` or Register inherits muted/dark ink */
+.marketing-shell .marketing-nav a.marketing-nav-cta,
+.marketing-shell .marketing-nav a.nav-cta {
+  color: var(--primary-foreground) !important;
+  background: var(--fx-grad);
+  box-shadow: var(--fx-glow);
+  font-weight: 650;
+  min-height: 2.35rem;
+  padding-inline: 1.05rem;
+}
+
+.marketing-shell .marketing-nav a.marketing-nav-cta:hover,
+.marketing-shell .marketing-nav a.nav-cta:hover {
+  filter: brightness(1.06);
+  color: var(--primary-foreground) !important;
+}
+
+.marketing-shell .marketing-main {
+  width: min(72rem, 100%);
+  padding-top: var(--space-5);
+}
+
+.marketing-shell .marketing-footer {
+  border-top: 1px solid var(--fx-stroke);
+  color: var(--fx-muted);
+  background: var(--fx-panel);
+}
+
+.marketing-shell .marketing-footer a:hover {
+  color: var(--fx-text);
+}
+
+.marketing-shell .public-content .panel,
+.marketing-shell .public-content .feature-card,
+.marketing-shell .public-content .step-card,
+.marketing-shell .public-content .cta-band {
+  background: var(--fx-glass);
+  border-color: var(--fx-stroke);
+  backdrop-filter: blur(16px);
+  color: var(--fx-text);
+  box-shadow: 0 12px 40px color-mix(in srgb, #000 28%, transparent);
+}
+
+.marketing-shell .public-content .muted,
+.marketing-shell .public-content .feature-card p,
+.marketing-shell .public-content .step-card p,
+.marketing-shell .public-content .cta-band p {
+  color: var(--fx-muted);
+}
+
+.marketing-shell .public-content .hero-plane {
+  background:
+    linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--fx-bg) 88%, transparent) 100%),
+    radial-gradient(ellipse 55% 65% at 18% 28%, color-mix(in srgb, var(--primary) 30%, transparent), transparent 70%),
+    radial-gradient(ellipse 55% 65% at 82% 22%, color-mix(in srgb, var(--primary-mid) 24%, transparent), transparent 70%),
+    transparent;
+  border-bottom-color: var(--fx-stroke);
+}
+
+.marketing-shell .auth-bleed {
+  background:
+    radial-gradient(ellipse 50% 60% at 20% 40%, color-mix(in srgb, var(--primary) 28%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 40%, color-mix(in srgb, var(--primary-mid) 22%, transparent), transparent 70%),
+    transparent;
+}
+
+/* Theme toggle stays usable on the dark marketing chrome without affecting /app. */
+.marketing-shell .theme-toggle-btn {
+  color: var(--fx-text);
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-glass);
+  border-radius: 999px;
+}
+
+.marketing-shell .theme-toggle-btn:hover {
+  color: var(--fx-text);
+  background: color-mix(in srgb, #ffffff 10%, transparent);
+  border-color: color-mix(in srgb, var(--fx-accent) 40%, var(--fx-stroke));
+}
+
+.marketing-shell .btn-primary {
+  transition: filter var(--mkt-hover-ms) ease, transform var(--mkt-hover-ms) ease,
+    box-shadow var(--mkt-hover-ms) ease;
+}
+
+.marketing-shell .btn-ghost,
+.marketing-shell .btn-primary,
+.marketing-shell .feature-card,
+.marketing-shell .step-card {
+  transition: transform var(--mkt-hover-ms) ease, border-color var(--mkt-hover-ms) ease,
+    box-shadow var(--mkt-hover-ms) ease, background-color var(--mkt-hover-ms) ease,
+    color var(--mkt-hover-ms) ease;
+}
+
+.marketing-shell .auth-panel {
+  background: var(--fx-glass-strong);
+  border-color: var(--fx-stroke);
+  backdrop-filter: blur(18px);
+  color: var(--fx-text);
+}
+
+.marketing-shell .auth-copy p {
+  color: var(--fx-muted);
+}
+
+/* —— Landing home —— */
+.marketing-shell .landing-futura {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4rem);
+  padding-bottom: var(--space-6);
+}
+.marketing-shell .landing-hero {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3rem);
+  align-items: center;
+  min-height: min(72vh, 640px);
+}
+
+@media (min-width: 980px) {
+.marketing-shell .landing-hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}
+.marketing-shell .landing-hero-copy {
+  display: grid;
+  gap: 1.15rem;
+  justify-items: start;
+}
+
+.marketing-shell .landing-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-glass);
+  color: var(--fx-accent-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.marketing-shell .landing-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2.4rem, 6vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--fx-text);
+}
+
+.marketing-shell .landing-title-accent {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.marketing-shell .landing-lede {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--fx-muted);
+  font-size: clamp(1.02rem, 1.5vw, 1.15rem);
+  line-height: 1.55;
+}
+.marketing-shell .landing-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+.marketing-shell .landing-btn-primary {
+  border: none;
+  color: var(--primary-foreground) !important;
+  background: var(--fx-grad);
+  box-shadow: var(--fx-glow), 0 10px 28px color-mix(in srgb, var(--primary-end) 35%, transparent);
+  border-radius: 999px;
+  padding-inline: 1.35rem;
+  min-height: 2.85rem;
+  font-weight: 700;
+}
+.marketing-shell .landing-btn-primary:hover {
+  filter: brightness(1.07);
+}
+.marketing-shell .landing-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--fx-stroke));
+  background: transparent;
+  color: var(--fx-text) !important;
+  min-height: 2.85rem;
+  padding-inline: 1.2rem;
+}
+.marketing-shell .landing-btn-ghost:hover {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.marketing-shell .landing-social-proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+  color: var(--fx-muted);
+  font-size: 0.92rem;
+}
+.marketing-shell .landing-social-proof p {
+  margin: 0;
+}
+.marketing-shell .landing-avatars {
+  display: flex;
+}
+.marketing-shell .landing-avatars span {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 2px solid #0b1020;
+  margin-left: -0.45rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--fx-grad);
+  color: #fff;
+}
+.marketing-shell .landing-avatars span:first-child {
+  margin-left: 0;
+}
+.marketing-shell .landing-hero-visual {
+  position: relative;
+  min-height: 22rem;
+  display: grid;
+  place-items: center;
+}
+
+/* Phase 2 — educational knowledge network hero (WebGL + CSS fallback) */
+.marketing-shell .landing-edu-hero {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.marketing-shell .landing-edu-canvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.marketing-shell .landing-edu-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: opacity 280ms ease;
+}
+
+.marketing-shell .landing-edu-hero.is-webgl .landing-edu-fallback {
+  opacity: 0.35;
+}
+
+.marketing-shell .landing-edu-hero.is-webgl .landing-edu-network {
+  opacity: 0;
+}
+
+.marketing-shell .landing-orb,
+.marketing-shell .landing-orb-fallback {
+  position: absolute;
+  width: min(90%, 26rem);
+  height: min(90%, 26rem);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--primary) 55%, transparent), transparent 68%);
+  filter: blur(28px);
+  animation: landing-orb 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.marketing-shell .landing-edu-network {
+  position: relative;
+  width: min(78%, 20rem);
+  height: min(78%, 20rem);
+}
+
+.marketing-shell .landing-edu-node {
+  position: absolute;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--primary) 18%, #fff), var(--primary-mid) 55%, var(--primary));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+.marketing-shell .landing-edu-node.n1 { top: 12%; left: 46%; }
+.marketing-shell .landing-edu-node.n2 { top: 28%; left: 18%; width: 0.55rem; height: 0.55rem; }
+.marketing-shell .landing-edu-node.n3 { top: 30%; right: 16%; }
+.marketing-shell .landing-edu-node.n4 { top: 58%; left: 28%; width: 0.5rem; height: 0.5rem; }
+.marketing-shell .landing-edu-node.n5 { top: 62%; right: 24%; }
+.marketing-shell .landing-edu-node.n6 { bottom: 14%; left: 48%; width: 0.6rem; height: 0.6rem; }
+
+.marketing-shell .landing-edu-link {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--primary) 55%, transparent), transparent);
+  transform-origin: left center;
+  opacity: 0.7;
+}
+
+.marketing-shell .landing-edu-link.l1 { top: 18%; left: 48%; width: 28%; transform: rotate(28deg); }
+.marketing-shell .landing-edu-link.l2 { top: 22%; left: 28%; width: 24%; transform: rotate(-32deg); }
+.marketing-shell .landing-edu-link.l3 { top: 42%; left: 26%; width: 36%; transform: rotate(12deg); }
+.marketing-shell .landing-edu-link.l4 { top: 48%; right: 22%; width: 30%; transform: rotate(-18deg); }
+.marketing-shell .landing-edu-link.l5 { top: 68%; left: 36%; width: 28%; transform: rotate(8deg); }
+
+@keyframes landing-orb {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+.marketing-shell .landing-dash-wrap {
+  position: relative;
+  width: min(100%, 28rem);
+  transform: perspective(1200px) rotateY(-8deg) rotateX(4deg);
+  transform-style: preserve-3d;
+}
+
+@media (max-width: 979px) {
+.marketing-shell .landing-dash-wrap {
+    transform: none;
+    width: min(100%, 26rem);
+  }
+}
+.marketing-shell .landing-dash {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0;
+  border-radius: 1.25rem;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-panel);
+  box-shadow: 0 20px 48px color-mix(in srgb, #000 18%, transparent);
+  overflow: hidden;
+  min-height: 18.5rem;
+}
+.marketing-shell .landing-dash-side {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  padding: 0.9rem 0.55rem;
+  background: color-mix(in srgb, #000 28%, transparent);
+  border-right: 1px solid var(--fx-stroke);
+  font-size: 0.62rem;
+  color: var(--fx-muted);
+}
+.marketing-shell .landing-dash-logo {
+  font-weight: 700;
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  color: var(--fx-text);
+  margin-bottom: 0.35rem;
+}
+.marketing-shell .landing-dash-side span {
+  padding: 0.35rem 0.4rem;
+  border-radius: 0.45rem;
+}
+.marketing-shell .landing-dash-side span.is-active {
+  background: color-mix(in srgb, var(--primary) 28%, transparent);
+  color: var(--primary-foreground);
+}
+.marketing-shell .landing-dash-main {
+  padding: 0.95rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.marketing-shell .landing-dash-main header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.5rem;
+}
+.marketing-shell .landing-dash-greet {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--fx-muted);
+}
+.marketing-shell .landing-dash-main h2 {
+  margin: 0.1rem 0 0;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--fx-text);
+}
+.marketing-shell .landing-dash-chip {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #22c55e 25%, transparent);
+  color: #86efac;
+  border: 1px solid color-mix(in srgb, #22c55e 40%, transparent);
+}
+.marketing-shell .landing-dash-grid {
+  display: grid;
+  gap: 0.55rem;
+  grid-template-columns: 1fr 1.15fr;
+}
+.marketing-shell .landing-dash-card {
+  border-radius: 0.85rem;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-glass);
+  padding: 0.65rem;
+}
+.marketing-shell .landing-dash-card p {
+  margin: 0 0 0.45rem;
+  font-size: 0.68rem;
+  color: var(--fx-muted);
+}
+.marketing-shell .landing-dash-progress {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.marketing-shell .landing-ring {
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at center, var(--fx-bg) 56%, transparent 57%),
+    conic-gradient(var(--primary) 0 78%, color-mix(in srgb, var(--fx-stroke) 70%, transparent) 0);
+  margin-bottom: 0.25rem;
+}
+.marketing-shell .landing-ring strong {
+  font-size: 0.95rem;
+  color: var(--fx-text);
+}
+.marketing-shell .landing-dash-progress > span {
+  font-size: 0.65rem;
+  color: var(--primary);
+}
+.marketing-shell .landing-dash-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.marketing-shell .landing-dash-card li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  color: var(--fx-muted);
+}
+.marketing-shell .landing-dash-card li span {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--primary);
+}
+.marketing-shell .landing-dash-actions {
+  grid-column: 1 / -1;
+}
+.marketing-shell .landing-dash-actions div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+}
+.marketing-shell .landing-dash-actions em {
+  font-style: normal;
+  font-size: 0.62rem;
+  text-align: center;
+  padding: 0.45rem 0.2rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--fx-stroke);
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  color: var(--primary-foreground);
+}
+.marketing-shell .landing-float {
+  position: absolute;
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  max-width: 12.5rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-panel);
+  box-shadow: 0 12px 28px color-mix(in srgb, #000 16%, transparent);
+  animation: landing-float 5.5s ease-in-out infinite;
+}
+.marketing-shell .landing-float strong {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--fx-text);
+}
+.marketing-shell .landing-float p {
+  margin: 0.15rem 0 0;
+  font-size: 0.68rem;
+  color: var(--fx-muted);
+  line-height: 1.35;
+}
+.marketing-shell .landing-float-a {
+  top: -0.5rem;
+  right: -0.75rem;
+}
+.marketing-shell .landing-float-b {
+  bottom: 1rem;
+  left: -0.85rem;
+  animation-delay: -2.2s;
+}
+
+@keyframes landing-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.marketing-shell .landing-feature-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 980px) {
+.marketing-shell .landing-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+.marketing-shell .landing-feature-grid {
+    grid-template-columns: 1fr;
+  }
+.marketing-shell .landing-float {
+    display: none;
+  }
+}
+.marketing-shell .landing-feature-card {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1.25rem;
+  border-radius: 1.15rem;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-glass);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 14px 36px color-mix(in srgb, #000 28%, transparent);
+  transition: transform var(--mkt-hover-ms) ease, border-color var(--mkt-hover-ms) ease,
+    box-shadow var(--mkt-hover-ms) ease;
+}
+.marketing-shell .landing-feature-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--fx-stroke));
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.marketing-shell .landing-feature-icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.85rem;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.marketing-shell .landing-feature-card h3 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  color: var(--fx-text);
+}
+.marketing-shell .landing-feature-card p {
+  margin: 0;
+  color: var(--fx-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-shell .landing-orb,
+  .marketing-shell .landing-orb-fallback,
+  .marketing-shell .landing-float {
+    animation: none !important;
+  }
+  .marketing-shell .landing-feature-card:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .marketing-shell .marketing-topbar-inner {
+    border-radius: 1.1rem;
+  }
+}
+
+.marketing-shell .marketing-nav-toggle {
+  color: var(--fx-text);
+}
+
+/* Portaled slide-over — body-level so shell overflow/relative never traps it */
+.marketing-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10040;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: rgb(2 8 20 / 0%);
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    background 220ms ease,
+    opacity 220ms ease,
+    backdrop-filter 220ms ease;
+}
+
+.marketing-drawer-backdrop.is-open {
+  background: rgb(2 8 20 / 58%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.marketing-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 10050;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: min(21rem, 92vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  padding:
+    calc(1.1rem + env(safe-area-inset-top, 0px))
+    calc(1rem + env(safe-area-inset-right, 0px))
+    calc(1.35rem + env(safe-area-inset-bottom, 0px))
+    1rem;
+  box-sizing: border-box;
+  background:
+    linear-gradient(165deg, #121a2b 0%, #0a101c 48%, #071018 100%);
+  border-left: 1px solid color-mix(in srgb, #64748b 42%, transparent);
+  box-shadow:
+    -24px 0 64px rgb(0 0 0 / 55%),
+    inset 1px 0 0 rgb(255 255 255 / 4%);
+  color: #e2e8f0;
+  transform: translateX(110%);
+  visibility: hidden;
+  pointer-events: none;
+  /* Transform only — visibility must flip immediately or paused tabs stay blank */
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.marketing-drawer.open {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-drawer {
+    transition: none;
+  }
+}
+
+.marketing-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid color-mix(in srgb, #64748b 28%, transparent);
+}
+
+.marketing-drawer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.marketing-drawer-orb {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.7rem;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #2dd4bf, #38bdf8 55%, #6366f1);
+  box-shadow: 0 8px 22px rgb(45 212 191 / 28%);
+}
+
+.marketing-drawer-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+
+.marketing-drawer-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  line-height: 1.2;
+}
+
+.marketing-drawer .marketing-nav-links,
+.marketing-drawer .marketing-nav-auth {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.3rem;
+  width: 100%;
+  padding-left: 0;
+  margin-left: 0;
+  border-left: 0;
+}
+
+.marketing-drawer .marketing-nav-auth {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, #64748b 28%, transparent);
+}
+
+.marketing-drawer .marketing-nav-links a,
+.marketing-drawer .marketing-nav-login,
+.marketing-drawer .marketing-nav-cta {
+  width: 100%;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.7rem;
+  padding: 0 0.95rem;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.marketing-drawer .marketing-nav-links a {
+  color: #e2e8f0;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.marketing-drawer .marketing-nav-links a::after {
+  display: none;
+}
+
+.marketing-drawer .marketing-nav-links a:hover,
+.marketing-drawer .marketing-nav-links a.active {
+  background: color-mix(in srgb, #14b8a6 18%, #111827);
+  border-color: color-mix(in srgb, #2dd4bf 28%, transparent);
+  color: #fff;
+}
+
+.marketing-drawer .marketing-nav-login {
+  background: color-mix(in srgb, #ffffff 5%, transparent);
+  border-color: color-mix(in srgb, #64748b 40%, transparent);
+}
+
+.marketing-drawer .marketing-nav-cta {
+  justify-content: center;
+  margin-top: 0.25rem;
+}
+
+.marketing-shell.is-standalone .marketing-topbar {
+  top: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@media (min-width: 1024px) {
+  .marketing-drawer,
+  .marketing-drawer-backdrop {
+    display: none !important;
+  }
+}
+
+html.light .marketing-drawer {
+  background: linear-gradient(165deg, #ffffff 0%, #f1f5f9 100%);
+  color: #0f172a;
+  border-left-color: #e2e8f0;
+  box-shadow: -18px 0 48px rgb(15 23 42 / 16%);
+}
+
+html.light .marketing-drawer-title {
+  color: #0f172a;
+}
+
+html.light .marketing-drawer-sub {
+  color: #64748b;
+}
+
+html.light .marketing-drawer-backdrop.is-open {
+  background: rgb(15 23 42 / 38%);
+}
+
+html.light .marketing-drawer .marketing-nav-links a {
+  color: #0f172a;
+}
+
+html.light .marketing-drawer .marketing-nav-links a:hover,
+html.light .marketing-drawer .marketing-nav-links a.active {
+  background: color-mix(in srgb, #0d9488 12%, #fff);
+  border-color: color-mix(in srgb, #0d9488 22%, transparent);
+  color: #0f766e;
+}
+
+/* —— Phase 1 homepage: floating widgets + sections —— */
+.marketing-shell .landing-hero-note {
+  margin: 0.35rem 0 0;
+  color: var(--fx-muted);
+  font-size: 0.92rem;
+}
+
+.marketing-shell .landing-widgets {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 28rem);
+  min-height: 22rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  align-content: center;
+  padding-top: 1.75rem;
+}
+
+.marketing-shell .landing-sample-banner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fx-muted);
+}
+
+.marketing-shell .landing-widget {
+  border-radius: 1rem;
+  will-change: transform;
+}
+
+.marketing-shell .landing-widget > div {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 1rem;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-panel);
+  box-shadow: 0 16px 36px color-mix(in srgb, #000 18%, transparent);
+}
+
+.marketing-shell .landing-widget-float {
+  animation: landing-widget-float 6s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+@keyframes landing-widget-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.marketing-shell .landing-widget-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--fx-text);
+}
+
+.marketing-shell .landing-widget-head svg {
+  color: var(--fx-accent-soft);
+}
+
+.marketing-shell .landing-widget-kicker {
+  margin: 0;
+  font-size: 0.65rem;
+  color: var(--fx-muted);
+}
+
+.marketing-shell .landing-widget-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.marketing-shell .landing-widget-metrics strong {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--fx-text);
+  letter-spacing: -0.02em;
+}
+
+.marketing-shell .landing-widget-metrics span {
+  font-size: 0.65rem;
+  color: var(--fx-muted);
+}
+
+.marketing-shell .landing-widget-attendance-row {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.marketing-shell .landing-widget-attendance-row > strong {
+  font-size: 1.45rem;
+  color: var(--fx-text);
+}
+
+.marketing-shell .landing-widget-risk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: fit-content;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #fde68a;
+  background: color-mix(in srgb, #f59e0b 18%, transparent);
+  border: 1px solid color-mix(in srgb, #f59e0b 35%, transparent);
+}
+
+.marketing-shell .landing-widget-plan {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.marketing-shell .landing-widget-plan li {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--fx-muted);
+}
+
+.marketing-shell .landing-widget-plan em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--fx-accent-soft);
+}
+
+.marketing-shell .landing-widget-rec {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--fx-muted);
+}
+
+.marketing-shell .landing-widget-gpa {
+  grid-column: 1;
+}
+
+.marketing-shell .landing-widget-attendance {
+  grid-column: 2;
+}
+
+.marketing-shell .landing-widget-planner {
+  grid-column: 1;
+}
+
+.marketing-shell .landing-widget-ai {
+  grid-column: 2;
+}
+
+.marketing-shell .landing-section {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.marketing-shell .landing-section-intro {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 40rem;
+}
+
+.marketing-shell .landing-section-intro h2 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+  letter-spacing: -0.02em;
+  color: var(--fx-text);
+}
+
+.marketing-shell .landing-section-intro p {
+  margin: 0;
+  color: var(--fx-muted);
+  line-height: 1.55;
+}
+
+/* Distinct page heroes — not the home landing-hero layout */
+.marketing-shell .page-hero-wrap {
+  display: grid;
+  gap: var(--space-5);
+  padding-bottom: var(--space-4);
+}
+
+.marketing-shell .page-hero {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.marketing-shell .page-hero-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fx-muted);
+}
+
+.marketing-shell .page-hero-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--fx-text);
+}
+
+.marketing-shell .page-hero-lede {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--fx-muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.marketing-shell .page-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Shared centered masthead — Features + How it works */
+.marketing-shell .page-hero--masthead,
+.marketing-shell .page-hero--features {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0.85rem;
+  padding: 2rem 1.5rem;
+  border-radius: 1.35rem;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-glass);
+}
+
+.marketing-shell .page-hero--masthead .page-hero-actions,
+.marketing-shell .page-hero--features .page-hero-actions {
+  justify-content: center;
+  margin-top: 0.35rem;
+}
+
+html.light .marketing-shell .page-hero--masthead,
+html.light .marketing-shell .page-hero--features {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  box-shadow: var(--shadow-1);
+}
+
+/* —— Help center (support-page layout) —— */
+.marketing-shell .help-center {
+  display: grid;
+  gap: 0;
+  padding-bottom: var(--space-6);
+}
+
+.marketing-shell .help-center-hero {
+  display: grid;
+  gap: 1.75rem;
+  align-items: center;
+  padding: 1.75rem 0 2.25rem;
+}
+
+@media (min-width: 900px) {
+  .marketing-shell .help-center-hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 2rem;
+  }
+}
+
+.marketing-shell .help-center-hero-copy {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
+}
+
+.marketing-shell .help-center-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2.1rem, 4.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--fx-text);
+}
+
+.marketing-shell .help-center-lede {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--fx-muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.marketing-shell .help-center-search {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: min(100%, 28rem);
+  padding: 0.7rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-glass);
+  color: var(--fx-muted);
+}
+
+.marketing-shell .help-center-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--fx-text);
+  font: inherit;
+}
+
+.marketing-shell .help-center-search input::placeholder {
+  color: var(--fx-muted);
+}
+
+.marketing-shell .help-center-hero-art {
+  position: relative;
+  min-height: 12rem;
+  display: grid;
+  place-items: center;
+}
+
+.marketing-shell .help-center-art-card {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-glass);
+  color: var(--fx-text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: 0 14px 32px color-mix(in srgb, #000 24%, transparent);
+}
+
+.marketing-shell .help-center-art-card.c1 {
+  top: 12%;
+  left: 8%;
+  color: var(--primary);
+}
+
+.marketing-shell .help-center-art-card.c2 {
+  top: 42%;
+  right: 6%;
+}
+
+.marketing-shell .help-center-art-card.c3 {
+  bottom: 10%;
+  left: 28%;
+  color: var(--primary);
+}
+
+.marketing-shell .help-center-kb {
+  margin-inline: calc(-1 * clamp(0.75rem, 3vw, 1.5rem));
+  padding: 2.5rem clamp(0.75rem, 3vw, 1.5rem);
+  background:
+    radial-gradient(ellipse 50% 60% at 20% 0%, color-mix(in srgb, var(--primary) 28%, transparent), transparent 70%),
+    color-mix(in srgb, #0b1020 92%, var(--primary));
+  border-radius: 1.75rem 1.75rem 0 0;
+  color: #f8fafc;
+}
+
+.marketing-shell .help-center-kb-inner {
+  width: min(68rem, 100%);
+  margin-inline: auto;
+  display: grid;
+  gap: 1.35rem;
+}
+
+.marketing-shell .help-center-section-head {
+  display: grid;
+  gap: 0.4rem;
+  text-align: center;
+  justify-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.marketing-shell .help-center-section-head h2 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  letter-spacing: -0.02em;
+  color: var(--fx-text);
+}
+
+.marketing-shell .help-center-section-head p {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--fx-muted);
+  line-height: 1.5;
+}
+
+.marketing-shell .help-center-section-head--on-dark h2 {
+  color: #f8fafc;
+}
+
+.marketing-shell .help-center-section-head--on-dark p {
+  color: color-mix(in srgb, #f8fafc 72%, transparent);
+}
+
+.marketing-shell .help-center-kb-grid {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .marketing-shell .help-center-kb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .marketing-shell .help-center-kb-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.marketing-shell .help-center-kb-card {
+  display: grid;
+  gap: 0.55rem;
+  justify-items: start;
+  padding: 1.1rem 1.15rem;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, #fff 14%, transparent);
+  background: color-mix(in srgb, #fff 8%, transparent);
+  color: #f8fafc;
+  text-decoration: none;
+  transition: transform var(--mkt-hover-ms) ease, background-color var(--mkt-hover-ms) ease,
+    border-color var(--mkt-hover-ms) ease;
+}
+
+.marketing-shell .help-center-kb-card:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, #fff 12%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.marketing-shell .help-center-kb-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.7rem;
+  display: grid;
+  place-items: center;
+  color: var(--primary-foreground);
+  background: var(--gradient-primary);
+}
+
+.marketing-shell .help-center-kb-card h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.marketing-shell .help-center-kb-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: color-mix(in srgb, #f8fafc 74%, transparent);
+}
+
+.marketing-shell .help-center-topics {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2.4rem 0 1.5rem;
+}
+
+.marketing-shell .help-center-topics-grid {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 720px) {
+  .marketing-shell .help-center-topics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.marketing-shell .help-center-topic-card {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  padding: 1.05rem 1.15rem;
+  border-radius: 1rem;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-glass);
+  box-shadow: 0 10px 28px color-mix(in srgb, #000 18%, transparent);
+}
+
+.marketing-shell .help-center-topic-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--fx-text);
+}
+
+.marketing-shell .help-center-topic-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--fx-muted);
+}
+
+.marketing-shell .help-center-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+  color: var(--fx-muted);
+}
+
+.marketing-shell .help-center-support {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2rem 1.25rem 2.25rem;
+  border-radius: 1.35rem;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--primary) 14%, transparent),
+      color-mix(in srgb, var(--primary-mid) 8%, transparent)
+    );
+  border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--fx-stroke));
+}
+
+.marketing-shell .help-center-support-grid {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 800px) {
+  .marketing-shell .help-center-support-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.marketing-shell .help-center-support-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-glass);
+  color: inherit;
+  text-decoration: none;
+  transition: transform var(--mkt-hover-ms) ease, border-color var(--mkt-hover-ms) ease;
+}
+
+.marketing-shell .help-center-support-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--fx-stroke));
+}
+
+.marketing-shell .help-center-support-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
+.marketing-shell .help-center-support-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  color: var(--fx-text);
+}
+
+.marketing-shell .help-center-support-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--fx-muted);
+}
+
+html.light .marketing-shell .help-center-search,
+html.light .marketing-shell .help-center-art-card,
+html.light .marketing-shell .help-center-topic-card,
+html.light .marketing-shell .help-center-support-card {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-1);
+}
+
+html.light .marketing-shell .help-center-kb {
+  background:
+    radial-gradient(ellipse 50% 60% at 20% 0%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 70%),
+    #0f1b2d;
+}
+
+.marketing-shell .landing-manage-grid,
+.marketing-shell .landing-helps-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.marketing-shell .landing-manage-card,
+.marketing-shell .landing-helps-card {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1.2rem;
+  border-radius: 1.1rem;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-glass);
+  backdrop-filter: blur(14px);
+  transition: transform var(--mkt-hover-ms) ease, border-color var(--mkt-hover-ms) ease,
+    box-shadow var(--mkt-hover-ms) ease;
+}
+
+.marketing-shell .landing-manage-card:hover,
+.marketing-shell .landing-helps-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--fx-stroke));
+}
+
+.marketing-shell .landing-manage-card h3,
+.marketing-shell .landing-helps-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--fx-text);
+}
+
+.marketing-shell .landing-manage-card p,
+.marketing-shell .landing-helps-card p {
+  margin: 0;
+  color: var(--fx-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.marketing-shell .landing-helps-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--fx-accent-soft);
+}
+
+.marketing-shell .landing-final-cta {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: center;
+  text-align: center;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border-radius: 1.35rem;
+  border: 1px solid var(--fx-stroke);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--primary) 18%, transparent), color-mix(in srgb, var(--primary-end) 14%, transparent)),
+    var(--fx-glass-strong);
+  box-shadow: 0 18px 48px color-mix(in srgb, #000 32%, transparent);
+}
+
+.marketing-shell .landing-final-cta h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  color: var(--fx-text);
+}
+
+.marketing-shell .landing-final-cta > p {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--fx-muted);
+  line-height: 1.5;
+}
+
+.marketing-shell .landing-cta-row-center {
+  justify-content: center;
+}
+
+@media (max-width: 979px) {
+  .marketing-shell .landing-widgets {
+    width: min(100%, 26rem);
+    min-height: 0;
+  }
+
+  .marketing-shell .landing-manage-grid,
+  .marketing-shell .landing-helps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .marketing-shell .landing-widgets {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .marketing-shell .landing-widget-gpa,
+  .marketing-shell .landing-widget-attendance,
+  .marketing-shell .landing-widget-planner,
+  .marketing-shell .landing-widget-ai {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-shell .landing-widget-float {
+    animation: none !important;
+  }
+
+  .marketing-shell .landing-manage-card:hover,
+  .marketing-shell .landing-helps-card:hover {
+    transform: none;
+  }
+}
+
+/* —— Phase 3: Interactive AI preview (simulated) —— */
+.marketing-shell .ai-demo-banner {
+  margin-bottom: 0.35rem;
+}
+
+.marketing-shell .ai-demo-disclaimer {
+  margin: 0.25rem 0 0;
+  max-width: 42rem;
+  font-size: 0.88rem;
+  color: color-mix(in srgb, var(--fx-muted) 92%, #fde68a);
+  line-height: 1.45;
+}
+
+.marketing-shell .ai-demo-shell {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0.85rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-panel);
+  box-shadow: 0 20px 50px color-mix(in srgb, #000 18%, transparent);
+}
+
+.marketing-shell .ai-demo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.marketing-shell .ai-demo-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-glass);
+  color: var(--fx-muted);
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--mkt-hover-ms) ease, color var(--mkt-hover-ms) ease,
+    border-color var(--mkt-hover-ms) ease, transform var(--mkt-hover-ms) ease;
+}
+
+.marketing-shell .ai-demo-tab:hover {
+  color: var(--fx-text);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--fx-stroke));
+}
+
+.marketing-shell .ai-demo-tab.is-active {
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border-color: transparent;
+  box-shadow: var(--fx-glow);
+}
+
+.marketing-shell .ai-demo-stage {
+  min-height: 18rem;
+  padding: 0.85rem;
+  border-radius: 1rem;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-glass);
+}
+
+.marketing-shell .ai-demo-panel {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.marketing-shell .ai-demo-subtle {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--fx-muted);
+}
+
+.marketing-shell .ai-demo-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.marketing-shell .ai-demo-chip {
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-glass);
+  color: var(--fx-muted);
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background-color var(--mkt-hover-ms) ease, color var(--mkt-hover-ms) ease,
+    border-color var(--mkt-hover-ms) ease;
+}
+
+.marketing-shell .ai-demo-chip:hover,
+.marketing-shell .ai-demo-chip.is-active {
+  color: var(--primary-foreground);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--fx-stroke));
+  background: var(--primary);
+}
+
+.marketing-shell .ai-demo-chat {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.marketing-shell .ai-demo-bubble {
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.95rem;
+  border: 1px solid var(--fx-stroke);
+  max-width: 42rem;
+}
+
+.marketing-shell .ai-demo-bubble-user {
+  justify-self: end;
+  background: color-mix(in srgb, var(--primary-end) 16%, var(--fx-glass));
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--fx-stroke));
+}
+
+.marketing-shell .ai-demo-bubble-ai {
+  justify-self: start;
+  background: color-mix(in srgb, var(--primary) 12%, var(--fx-glass));
+  border-color: color-mix(in srgb, var(--primary) 22%, var(--fx-stroke));
+}
+
+.marketing-shell .ai-demo-bubble-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--fx-accent-soft);
+}
+
+.marketing-shell .ai-demo-bubble p {
+  margin: 0.35rem 0 0;
+  color: var(--fx-text);
+  line-height: 1.5;
+  font-size: 0.92rem;
+}
+
+.marketing-shell .ai-demo-caret {
+  display: inline-block;
+  width: 0.45rem;
+  height: 1em;
+  margin-left: 0.15rem;
+  vertical-align: text-bottom;
+  background: var(--fx-accent-soft);
+  animation: ai-demo-caret 0.9s steps(1) infinite;
+}
+
+@keyframes ai-demo-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.marketing-shell .ai-demo-planner-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  align-items: end;
+}
+
+.marketing-shell .ai-demo-planner-meta strong {
+  color: var(--fx-text);
+  font-size: 1rem;
+}
+
+.marketing-shell .ai-demo-priority-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.marketing-shell .ai-demo-tag {
+  font-size: 0.72rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--fx-stroke);
+  color: var(--fx-text);
+  background: var(--fx-glass);
+}
+
+.marketing-shell .ai-demo-progress {
+  height: 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #fff 10%, transparent);
+  overflow: hidden;
+}
+
+.marketing-shell .ai-demo-progress-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--fx-grad);
+}
+
+.marketing-shell .ai-demo-schedule {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.marketing-shell .ai-demo-schedule li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0.55rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-glass);
+}
+
+.marketing-shell .ai-demo-schedule em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--fx-accent-soft);
+  font-size: 0.78rem;
+}
+
+.marketing-shell .ai-demo-schedule div {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--fx-text);
+}
+
+.marketing-shell .ai-demo-schedule-skeleton {
+  height: 8.5rem;
+  border-radius: 0.85rem;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, #fff 6%, transparent),
+    color-mix(in srgb, #fff 14%, transparent),
+    color-mix(in srgb, #fff 6%, transparent)
+  );
+}
+
+.marketing-shell .ai-demo-quiz-stem {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--fx-text);
+  line-height: 1.4;
+}
+
+.marketing-shell .ai-demo-options {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.marketing-shell .ai-demo-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem;
+  align-items: center;
+  text-align: left;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--fx-stroke);
+  background: var(--fx-glass);
+  color: var(--fx-text);
+  cursor: pointer;
+  transition: border-color var(--mkt-hover-ms) ease, background-color var(--mkt-hover-ms) ease,
+    transform var(--mkt-hover-ms) ease;
+}
+
+.marketing-shell .ai-demo-option:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--fx-stroke));
+}
+
+.marketing-shell .ai-demo-option:disabled {
+  cursor: default;
+}
+
+.marketing-shell .ai-demo-option-key {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.4rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--primary) 30%, transparent);
+  color: var(--primary-foreground);
+}
+
+.marketing-shell .ai-demo-option.is-correct {
+  border-color: color-mix(in srgb, #22c55e 55%, var(--fx-stroke));
+  background: color-mix(in srgb, #22c55e 16%, transparent);
+}
+
+.marketing-shell .ai-demo-option.is-wrong {
+  border-color: color-mix(in srgb, #ef4444 50%, var(--fx-stroke));
+  background: color-mix(in srgb, #ef4444 14%, transparent);
+}
+
+.marketing-shell .ai-demo-feedback {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--fx-stroke);
+}
+
+.marketing-shell .ai-demo-feedback p {
+  margin: 0;
+  color: var(--fx-text);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.marketing-shell .ai-demo-feedback p:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+.marketing-shell .ai-demo-feedback.is-correct {
+  background: color-mix(in srgb, #22c55e 14%, transparent);
+}
+
+.marketing-shell .ai-demo-feedback.is-wrong {
+  background: color-mix(in srgb, #ef4444 12%, transparent);
+}
+
+@media (max-width: 640px) {
+  .marketing-shell .ai-demo-tab {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-shell .ai-demo-caret {
+    animation: none !important;
+  }
+}
+
+/* Public scroll extras (GSAP / Lenis / AI cards) */
+/* Fixed to the viewport — never stretch with the tall marketing-shell. */
+.marketing-shell .marketing-webgl-field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+}
+.marketing-shell .marketing-webgl-field.is-paused { opacity: 0.2; }
+
+.marketing-shell .mkt-scroll-stack {
+  display: grid;
+  gap: clamp(3rem, 8vw, 5.5rem);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  width: 100%;
+}
+.marketing-shell .mkt-scroll-intro {
+  display: grid;
+  gap: 0.65rem;
+  max-width: 40rem;
+  margin-bottom: 1.75rem;
+}
+.marketing-shell .mkt-scroll-intro h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+  letter-spacing: -0.02em;
+  color: var(--fx-text, var(--foreground));
+}
+.marketing-shell .mkt-scroll-intro p {
+  margin: 0;
+  color: var(--fx-muted, var(--muted-foreground));
+  line-height: 1.55;
+}
+.marketing-shell .mkt-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fx-accent, var(--primary));
+  font-weight: 650;
+}
+
+/* Pinned story */
+.marketing-shell .mkt-story-pin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  align-items: center;
+  min-height: min(72vh, 560px);
+  padding: 1rem 0 2rem;
+}
+.marketing-shell .mkt-story-visual {
+  position: relative;
+  min-height: 18rem;
+  display: grid;
+  place-items: center;
+}
+.marketing-shell .mkt-story-orb {
+  --orb-shift: 0%;
+  position: relative;
+  width: min(18rem, 70vw);
+  height: min(18rem, 70vw);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--primary) 45%, transparent), transparent 45%),
+    radial-gradient(circle at 70% 65%, color-mix(in srgb, var(--primary-mid) 38%, transparent), transparent 50%),
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--primary) 28%, var(--fx-bg)), var(--fx-bg));
+  box-shadow: var(--fx-glow);
+  transform: translateY(var(--orb-shift));
+}
+.marketing-shell .mkt-story-orb-core {
+  position: absolute;
+  inset: 28%;
+  border-radius: 50%;
+  background: var(--fx-grad);
+  opacity: 0.92;
+}
+.marketing-shell .mkt-story-orb-ring {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--primary) 45%, transparent);
+  animation: mkt-orb-spin 28s linear infinite;
+}
+html.mkt-story-active .marketing-shell .mkt-story-orb-ring {
+  animation-play-state: paused;
+}
+/* While the story is pinned, pause competing ambient GPU work */
+html.mkt-story-active .marketing-webgl-field {
+  opacity: 0 !important;
+  visibility: hidden;
+}
+html.mkt-story-active .ambient-backdrop .ambient-orb {
+  animation-play-state: paused !important;
+}
+html.light .marketing-shell .mkt-story-orb {
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+html.light .marketing-shell .mkt-story-orb-book {
+  background: linear-gradient(160deg, #fff, color-mix(in srgb, var(--primary) 35%, #fff) 45%, var(--primary));
+}
+.marketing-shell .mkt-story-orb-ring.r2 {
+  inset: -4%;
+  animation-duration: 40s;
+  animation-direction: reverse;
+  opacity: 0.55;
+}
+.marketing-shell .mkt-story-orb-book {
+  position: absolute;
+  width: 2.4rem;
+  height: 3.1rem;
+  border-radius: 0.35rem;
+  background: linear-gradient(160deg, #f8fafc, color-mix(in srgb, var(--primary) 35%, #fff) 40%, var(--primary));
+  box-shadow: 0 10px 24px color-mix(in srgb, #000 35%, transparent);
+}
+.marketing-shell .mkt-story-orb-book.b1 { top: 12%; left: 8%; transform: rotate(-18deg); }
+.marketing-shell .mkt-story-orb-book.b2 { top: 18%; right: 6%; transform: rotate(14deg); }
+.marketing-shell .mkt-story-orb-book.b3 { bottom: 2%; left: 39%; transform: rotate(-6deg); }
+
+.marketing-shell .mkt-story-copy {
+  position: relative;
+  min-height: 14rem;
+  display: grid;
+  align-content: center;
+}
+.marketing-shell .mkt-story-stage {
+  display: grid;
+  gap: 0.75rem;
+  align-content: center;
+  opacity: 1;
+  visibility: visible;
+  /* Static flow — single React stage, so white-space / ghosting cannot happen */
+  position: relative;
+  inset: auto;
+}
+.marketing-shell .mkt-story-stage h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  color: var(--fx-text, var(--foreground));
+}
+.marketing-shell .mkt-story-stage > p:last-child {
+  margin: 0;
+  color: var(--fx-muted, var(--muted-foreground));
+  line-height: 1.55;
+  max-width: 34rem;
+}
+.marketing-shell .mkt-story-stat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.75rem;
+  color: var(--fx-accent-soft, var(--primary));
+}
+.marketing-shell .mkt-story-stat strong {
+  font-size: 1.75rem;
+  color: var(--fx-text, var(--foreground));
+}
+.marketing-shell .mkt-story-stat span {
+  color: var(--fx-muted, var(--muted-foreground));
+  font-size: 0.88rem;
+}
+
+/* Graph */
+.marketing-shell .mkt-graph-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.marketing-shell .mkt-graph-panel {
+  padding: 1.15rem 1.25rem 1.35rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--fx-stroke, var(--border));
+  background: var(--fx-panel, var(--fx-glass, color-mix(in srgb, var(--surface) 88%, transparent)));
+  backdrop-filter: blur(14px);
+}
+html.light .marketing-shell .mkt-graph-panel,
+html.light .marketing-shell .mkt-ai-card,
+html.light .marketing-shell .mkt-book {
+  box-shadow: var(--shadow-1);
+  backdrop-filter: blur(10px);
+}
+.marketing-shell .mkt-graph-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.75rem;
+  margin-bottom: 0.85rem;
+}
+.marketing-shell .mkt-graph-meta span { color: var(--fx-muted, var(--muted-foreground)); font-size: 0.85rem; }
+.marketing-shell .mkt-graph-meta strong { font-size: 1.35rem; color: var(--fx-text, var(--foreground)); }
+.marketing-shell .mkt-graph-meta em { font-style: normal; font-size: 0.75rem; color: var(--fx-accent, var(--primary)); }
+.marketing-shell .mkt-graph-line {
+  stroke: var(--fx-accent, var(--primary));
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.marketing-shell .mkt-graph-dot { fill: var(--primary-mid); }
+.marketing-shell .mkt-bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+  min-height: 10rem;
+}
+.marketing-shell .mkt-bar { display: grid; gap: 0.35rem; justify-items: center; }
+.marketing-shell .mkt-bar-track {
+  position: relative;
+  width: 100%;
+  max-width: 2.4rem;
+  height: 8.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fx-text) 8%, transparent);
+  overflow: hidden;
+}
+.marketing-shell .mkt-bar-fill {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--fx-accent-soft), var(--primary));
+  transform: scaleY(0);
+}
+html.light .marketing-shell .mkt-bar-track {
+  background: color-mix(in srgb, var(--foreground) 8%, var(--surface));
+}
+.marketing-shell .mkt-bar-threshold {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: color-mix(in srgb, #fbbf24 70%, transparent);
+}
+.marketing-shell .mkt-bar-label { font-size: 0.72rem; color: var(--fx-muted, var(--muted-foreground)); }
+.marketing-shell .mkt-bar-pct { font-size: 0.78rem; font-weight: 650; color: var(--fx-text, var(--foreground)); }
+
+/* AI cards */
+.marketing-shell .mkt-ai-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.marketing-shell .mkt-ai-card {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.2rem 1.25rem 1.35rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--fx-stroke, var(--border));
+  background: var(--fx-glass-strong, color-mix(in srgb, var(--surface) 92%, transparent));
+  backdrop-filter: blur(16px);
+  box-shadow: 0 16px 40px color-mix(in srgb, #000 22%, transparent);
+}
+.marketing-shell .mkt-ai-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+.marketing-shell .mkt-ai-card-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--fx-text, var(--foreground));
+}
+.marketing-shell .mkt-status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--fx-stroke, var(--border));
+  color: var(--fx-muted, var(--muted-foreground));
+}
+.marketing-shell .mkt-status.is-running {
+  /* Darker teal + white for WCAG AA on small bold text */
+  color: #ffffff;
+  background: #0f766e;
+  border-color: transparent;
+}
+.marketing-shell .mkt-status.is-done {
+  color: var(--fx-text);
+  background: color-mix(in srgb, var(--primary) 28%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--fx-stroke));
+}
+html.light .marketing-shell .mkt-status.is-running {
+  color: #ffffff;
+  background: #0f766e;
+}
+html.light .marketing-shell .mkt-status.is-done {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--primary) 16%, var(--surface));
+}
+.marketing-shell .mkt-ai-card-foot {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--fx-muted, var(--muted-foreground));
+}
+
+.marketing-shell .mkt-neural {
+  width: min(100%, 14rem);
+  height: auto;
+  margin-inline: auto;
+  display: block;
+}
+.marketing-shell .mkt-neural-ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--primary) 40%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+  transform-origin: 50% 50%;
+  animation: mkt-orb-spin 18s linear infinite;
+}
+.marketing-shell .mkt-neural-link {
+  stroke: color-mix(in srgb, var(--primary-mid) 50%, transparent);
+  stroke-width: 0.6;
+  animation: mkt-link-pulse 2.2s ease-in-out infinite;
+}
+.marketing-shell .mkt-neural-node {
+  fill: var(--primary);
+  animation: mkt-node-pulse 2s ease-in-out infinite;
+}
+.marketing-shell .mkt-neural-particle {
+  fill: var(--primary-mid);
+}
+.marketing-shell .mkt-neural-particle.p1 { animation: mkt-particle-a 2.4s ease-in-out infinite; }
+.marketing-shell .mkt-neural-particle.p2 { animation: mkt-particle-b 2.8s ease-in-out infinite; }
+.marketing-shell .mkt-neural-particle.p3 { animation: mkt-particle-c 2.2s ease-in-out infinite; }
+
+.marketing-shell .mkt-flow { display: grid; gap: 0.35rem; }
+.marketing-shell .mkt-flow-node {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.55rem;
+  align-items: center;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--fx-stroke, var(--border));
+  background: color-mix(in srgb, #fff 5%, transparent);
+  color: var(--fx-text, var(--foreground));
+  font-size: 0.88rem;
+}
+.marketing-shell .mkt-flow-node em {
+  font-style: normal;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fx-muted, var(--muted-foreground));
+}
+.marketing-shell .mkt-flow-node.is-running {
+  border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 25%, transparent);
+}
+.marketing-shell .mkt-flow-node.is-done {
+  opacity: 0.85;
+  border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+.marketing-shell .mkt-flow-link {
+  position: relative;
+  height: 14px;
+  margin-left: 1.1rem;
+  width: 2px;
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+.marketing-shell .mkt-flow-pulse {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 55%, transparent);
+}
+html.light .marketing-shell .mkt-flow-node {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+html.light .marketing-shell .mkt-ai-card {
+  background: var(--fx-glass-strong);
+}
+.marketing-shell .mkt-flow-link.is-active .mkt-flow-pulse {
+  animation: mkt-flow-travel 1.2s ease-in-out infinite;
+}
+
+/* Books */
+.marketing-shell .mkt-book-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.marketing-shell .mkt-book {
+  display: grid;
+  gap: 0.65rem;
+  justify-items: start;
+  padding: 1.1rem 1rem 1.2rem;
+  border-radius: 1rem;
+  border: 1px solid var(--fx-stroke, var(--border));
+  background: var(--fx-glass, color-mix(in srgb, var(--surface) 90%, transparent));
+  color: var(--fx-text, var(--foreground));
+  min-height: 7.5rem;
+  box-shadow: 0 14px 30px color-mix(in srgb, #000 18%, transparent);
+}
+.marketing-shell .mkt-book h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.marketing-shell .mkt-book-teal { background: linear-gradient(160deg, color-mix(in srgb, var(--primary) 28%, transparent), var(--fx-glass, transparent)); }
+.marketing-shell .mkt-book-sky { background: linear-gradient(160deg, color-mix(in srgb, var(--primary-mid) 26%, transparent), var(--fx-glass, transparent)); }
+.marketing-shell .mkt-book-mint { background: linear-gradient(160deg, color-mix(in srgb, var(--primary-end) 24%, transparent), var(--fx-glass, transparent)); }
+
+@keyframes mkt-orb-spin { to { transform: rotate(360deg); } }
+@keyframes mkt-node-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes mkt-link-pulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.7; }
+}
+@keyframes mkt-particle-a {
+  0% { transform: translate(0, 0); opacity: 0.3; }
+  50% { transform: translate(28px, 0); opacity: 1; }
+  100% { transform: translate(56px, 0); opacity: 0.3; }
+}
+@keyframes mkt-particle-b {
+  0% { transform: translate(0, 0); opacity: 0.3; }
+  50% { transform: translate(0, 25px); opacity: 1; }
+  100% { transform: translate(0, 50px); opacity: 0.3; }
+}
+@keyframes mkt-particle-c {
+  0% { transform: translate(0, 0); opacity: 0.3; }
+  50% { transform: translate(0, -25px); opacity: 1; }
+  100% { transform: translate(0, -50px); opacity: 0.3; }
+}
+@keyframes mkt-flow-travel {
+  0% { top: 0; opacity: 0; }
+  20% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@media (max-width: 900px) {
+  .marketing-shell .mkt-story-pin,
+  .marketing-shell .mkt-graph-stage,
+  .marketing-shell .mkt-ai-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .marketing-shell .mkt-book-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .marketing-shell .mkt-story-copy { min-height: 14rem; }
+}
+@media (max-width: 640px) {
+  .marketing-shell .mkt-book-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-shell .mkt-story-orb-ring,
+  .marketing-shell .mkt-neural-ring,
+  .marketing-shell .mkt-neural-link,
+  .marketing-shell .mkt-neural-node,
+  .marketing-shell .mkt-neural-particle,
+  .marketing-shell .mkt-flow-link.is-active .mkt-flow-pulse {
+    animation: none !important;
+  }
+  .marketing-shell .mkt-bar-fill { transform: scaleY(1) !important; }
+  .marketing-shell .mkt-graph-line { stroke-dashoffset: 0 !important; }
+}
+
+/*
+ * Perf: long marketing pages + Lenis were compositing 20+ backdrop-filters every frame.
+ * Prefer opaque / token glass fills instead of live blur sampling.
+ */
+.marketing-shell :where(
+  .landing-feature-card,
+  .landing-manage-card,
+  .landing-helps-card,
+  .landing-widget > div,
+  .landing-float,
+  .landing-dash,
+  .landing-final-cta,
+  .mkt-graph-panel,
+  .mkt-ai-card,
+  .mkt-book,
+  .ai-demo-shell,
+  .ai-demo-bubble,
+  .public-content .panel,
+  .public-content .feature-card,
+  .public-content .step-card,
+  .public-content .cta-band,
+  .auth-panel
+) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

@@ -1,0 +1,168 @@
+/* Academic Clarity — modern teal→blue system. Components use these tokens only. */
+
+:root,
+html.light {
+  color-scheme: light;
+  --background: #eef2f7;
+  --foreground: #0f1b2d;
+  --surface: #f7f9fc;
+  --surface-elevated: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #0f1b2d;
+  --border: #d7e0ea;
+  --input: #d7e0ea;
+  --ring: #0ea5a4;
+  --primary: #0d9488;
+  --primary-mid: #0ea5e9;
+  --primary-end: #2563eb;
+  --primary-foreground: #f4fffc;
+  --primary-mid: #0ea5e9;
+  --primary-end: #2563eb;
+  --gradient-primary: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-mid) 52%,
+    var(--primary-end) 100%
+  );
+  --primary-gradient: var(--gradient-primary);
+  --gradient-soft: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--primary) 18%, transparent),
+    color-mix(in srgb, var(--primary-end) 14%, transparent)
+  );
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --accent: #ccfbf1;
+  --accent-foreground: #0f766e;
+  --muted: #e8eef5;
+  --muted-foreground: #5b6b7c;
+  --success: #15803d;
+  --success-foreground: #f0fdf4;
+  --warning: #b45309;
+  --warning-foreground: #fffbeb;
+  --danger: #b91c1c;
+  --danger-foreground: #fef2f2;
+  --info: #0284c7;
+  --info-foreground: #f0f9ff;
+  --sidebar: #f4f7fb;
+  --sidebar-foreground: #0f1b2d;
+  --sidebar-accent: transparent;
+  --chart-1: #14b8a6;
+  --chart-2: #0ea5e9;
+  --chart-3: #2563eb;
+  --chart-4: #f59e0b;
+  --chart-5: #f43f5e;
+  --shadow-1: 0 1px 2px rgb(15 27 45 / 5%), 0 8px 24px rgb(15 27 45 / 4%);
+  --shadow-2: 0 12px 40px rgb(15 27 45 / 10%);
+  --shadow-glow: 0 10px 28px -8px color-mix(in srgb, #0ea5e9 55%, transparent);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-sans: 'Source Sans 3', 'Segoe UI', sans-serif;
+  --font-script: 'Caveat', 'Segoe Print', cursive;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --content-max: 1120px;
+  --content-wide: 1120px;
+  --form-max: 520px;
+  --form-wide: 760px;
+  --auth-max: 960px;
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+  --bp-3xl: 1920px;
+  --transition-color: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  --transition-motion: transform 200ms ease, opacity 200ms ease, box-shadow 200ms ease;
+}
+
+@media (min-width: 1280px) {
+  :root,
+  html.light,
+  html.dark {
+    --content-max: 1200px;
+    --content-wide: 1200px;
+  }
+}
+
+@media (min-width: 1536px) {
+  :root,
+  html.light,
+  html.dark {
+    --content-max: 1320px;
+    --content-wide: 1320px;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root,
+  html.light,
+  html.dark {
+    --content-max: 1440px;
+    --content-wide: 1440px;
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+  --background: #07111f;
+  --foreground: #e8eef8;
+  --surface: #0c1829;
+  --surface-elevated: #122033;
+  --card: #0f1c30;
+  --card-foreground: #e8eef8;
+  --border: #24344a;
+  --input: #24344a;
+  --ring: #2dd4bf;
+  --primary: #2dd4bf;
+  --primary-mid: #38bdf8;
+  --primary-end: #3b82f6;
+  --primary-foreground: #042f2e;
+  --gradient-primary: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-mid) 52%,
+    var(--primary-end) 100%
+  );
+  --primary-gradient: var(--gradient-primary);
+  --gradient-soft: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--primary) 16%, transparent),
+    color-mix(in srgb, var(--primary-end) 14%, transparent)
+  );
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --accent: #134e4a;
+  --accent-foreground: #99f6e4;
+  --muted: #132033;
+  --muted-foreground: #93a4b8;
+  --success: #4ade80;
+  --success-foreground: #052e16;
+  --warning: #fbbf24;
+  --warning-foreground: #422006;
+  --danger: #f87171;
+  --danger-foreground: #450a0a;
+  --info: #38bdf8;
+  --info-foreground: #082f49;
+  --sidebar: #0a1524;
+  --sidebar-foreground: #e8eef8;
+  --sidebar-accent: transparent;
+  --chart-1: #2dd4bf;
+  --chart-2: #38bdf8;
+  --chart-3: #3b82f6;
+  --chart-4: #fbbf24;
+  --chart-5: #fb7185;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 35%);
+  --shadow-2: 0 18px 40px rgb(0 0 0 / 45%);
+  --shadow-glow: 0 12px 32px -10px color-mix(in srgb, #38bdf8 50%, transparent);
+}

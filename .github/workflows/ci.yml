@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: mysql://user:password@127.0.0.1:3306/studentos
+      AUTH_STORE: memory
+      EMAIL_PROVIDER: memory
+      JWT_ACCESS_SECRET: ci-test-access-secret-at-least-32-chars
+      NODE_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install
+        run: npm install
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Test
+        run: npm run test
+      - name: Build
+        run: npm run build
+      - name: Verify PWA artifacts
+        run: npm run verify:pwa -w @studentos/web
+      - name: Security checklist
+        run: npm run security:check
+
+  e2e:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || github.event_name == 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      AUTH_STORE: memory
+      EMAIL_PROVIDER: memory
+      AI_PROVIDER: mock
+      ALLOW_TEST_HELPERS: '1'
+      JWT_ACCESS_SECRET: ci-e2e-access-secret-at-least-32-chars!!
+      NODE_ENV: development
+      CI: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install
+        run: npm install
+      - name: Build
+        run: npm run build
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium --with-deps
+        working-directory: apps/e2e
+      - name: E2E smoke + axe
+        run: npm run test:e2e

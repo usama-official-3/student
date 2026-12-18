@@ -1,0 +1,74 @@
+STUDENTOS — Frontend Collaboration Split
+========================================
+Purpose: Teacher can see that TWO students worked on the same GitHub repo.
+Rule: Each person owns DIFFERENT folders. Do NOT edit the other person's folders
+      → no overlapping files → fewer merge conflicts.
+
+Repo: same shared GitHub repository (both are collaborators; teacher is added).
+
+
+WHO PUSHES WHAT (exact folder split)
+------------------------------------
+
+Student 1 (UI / shell / context half)
+  Own GitHub account → only these paths:
+  - apps/web/src/components/
+  - apps/web/src/styles/
+  - apps/web/src/styles.css
+  - apps/web/src/auth/          (context: AuthContext, RequireAuth)
+  - apps/web/src/theme/         (theme context / ThemeProvider)
+  - apps/web/src/motion/
+  - apps/web/src/marketing/
+
+Student 2 (pages / routes / data / assets half)
+  Own GitHub account → only these paths:
+  - apps/web/src/pages/
+  - apps/web/src/App.tsx        (routes)
+  - apps/web/src/main.tsx
+  - apps/web/src/lib/
+  - apps/web/src/boards/
+  - apps/web/src/pdf/
+  - apps/web/src/content/
+  - apps/web/public/            (assets)
+
+Shared root / config (change only if both agree; preferably one person):
+  - apps/web/package.json, vite.config.ts, index.html, tsconfig.json, etc.
+  - monorepo root files (package.json, README, …)
+
+Fill names for the teacher:
+  Student 1 name + GitHub username: ______________________________
+  Student 2 name + GitHub username: ______________________________
+
+
+KAISA KAAM KAREIN (simple Urdu / Hindi steps)
+---------------------------------------------
+
+1) Clone ya Pull
+   - Pehli baar: git clone <repo-url>
+   - Phir se: git pull origin main
+   (Pehle latest code le lo taake dono sync rahein.)
+
+2) Sirf apne folders mein kaam karo
+   - Student 1: components, styles, auth, theme, motion, marketing
+   - Student 2: pages, App.tsx, lib, boards, pdf, content, public
+   - Doosre ke folder mat chhedo → conflict nahi aayega.
+
+3) Apne GitHub account se commit karo
+   - Apne PC pe apna GitHub login / git user.name + user.email set karo
+   - Example:
+       git add apps/web/src/pages/
+       git commit -m "Student 2: update pages"
+
+4) Apni branch push karo
+   - Example:
+       git checkout -b student2/pages-work
+       git push -u origin student2/pages-work
+   (Har student alag branch use kare — naam mein apna naam likho.)
+
+5) Pull Request ya merge
+   - GitHub pe Pull Request kholo (apni branch → main)
+   - Merge ke baad dono ke commits alag dikhenge
+   - Teacher check kar sakta hai: Commits history + Blame view
+     (file pe blame se pata chalta hai kisne kaunsi line likhi)
+
+Tip: Pehle pull, phir apna kaam, phir push. Same file dono mat edit karo.

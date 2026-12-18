@@ -1,0 +1,17 @@
+{
+  "name": "@studentos/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:ui": "playwright test --ui",
+    "lint": "echo \"e2e: no lint\"",
+    "typecheck": "echo \"e2e: no typecheck\""
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.55.1",
+    "cross-env": "^10.0.0"
+  }
+}

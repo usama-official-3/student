@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="StudentOS">
+  <defs>
+    <linearGradient id="bg" x1="8%" y1="0%" x2="92%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="48%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- Left page -->
+  <path
+    fill="#ffffff"
+    d="M248 156
+       C214 162 186 176 168 192
+       V300
+       C196 322 224 336 248 340
+       Z"
+  />
+  <!-- Right page -->
+  <path
+    fill="#ffffff"
+    d="M264 156
+       V340
+       C288 336 316 322 344 300
+       V192
+       C326 176 298 162 264 156
+       Z"
+  />
+  <!-- Spine gap (gradient shows through) -->
+  <rect x="248" y="156" width="16" height="184" fill="url(#bg)"/>
+  <!-- Progress bars -->
+  <rect x="186" y="372" width="36" height="40" rx="8" fill="#ffffff"/>
+  <rect x="238" y="348" width="36" height="64" rx="8" fill="#ffffff"/>
+  <rect x="290" y="318" width="36" height="94" rx="8" fill="#ffffff"/>
+</svg>
