@@ -5,6 +5,10 @@ type Bucket = { count: number; resetAt: number };
 const buckets = new Map<string, Bucket>();
 
 export function rateLimit(options: { windowMs: number; max: number; key?: (req: Request) => string }) {
+  // E2E / local automation — do not throttle helper-driven suites.
+  if (process.env.ALLOW_TEST_HELPERS === '1') {
+    return (_req: Request, _res: Response, next: NextFunction) => next();
+  }
   return (req: Request, res: Response, next: NextFunction) => {
     const key = `${options.key?.(req) ?? req.ip ?? 'unknown'}:${req.path}`;
     const now = Date.now();

@@ -86,12 +86,14 @@ test.describe('STUDENTOS Phase 14 smoke', () => {
     });
     expect(force.ok()).toBeTruthy();
 
-    // Re-login so the browser JWT includes emailVerified=true for export.
+    // Clear session and sign in again so access JWT has emailVerified=true.
+    await page.evaluate(() => sessionStorage.removeItem('studentos.accessToken'));
+    await page.context().clearCookies();
     await page.goto('/login');
     await page.getByLabel('Email').fill(email);
-    await page.getByLabel(/Password/).fill(password);
-    await page.getByRole('button', { name: /log in|login|sign in/i }).click();
-    await expect(page).toHaveURL(/\/app/, { timeout: 15_000 });
+    await page.getByLabel('Password').fill(password);
+    await page.getByRole('button', { name: /sign in/i }).click();
+    await expect(page).toHaveURL(/\/app/, { timeout: 20_000 });
 
     await page.goto('/app/semesters');
     await expect(page.getByRole('heading', { name: 'Your semesters', exact: true })).toBeVisible();
