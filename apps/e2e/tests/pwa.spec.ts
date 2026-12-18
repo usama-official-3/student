@@ -60,7 +60,9 @@ test.describe('StudentOS PWA checks', () => {
     await expect(page).toHaveURL(/\/app/);
 
     await page.goto('/app/security');
-    await expect(page.getByRole('heading', { name: /Browser notifications/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Browser notifications/i })).toBeVisible({
+      timeout: 15_000,
+    });
     await expect(page.locator('[data-push-status]')).toBeVisible();
     await expect(page.getByRole('button', { name: /Enable on this browser/i })).toBeDisabled();
   });

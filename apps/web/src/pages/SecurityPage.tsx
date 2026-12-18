@@ -10,6 +10,7 @@ import {
   AppPageStage,
 } from '../components/AppPage';
 import { Alert, Button, Input, Label } from '../components/ui';
+import { PushNotificationsCard } from '../components/PushNotificationsCard';
 import { deleteAccount, exportAccount } from '../lib/account';
 import { setPageMeta } from '../lib/meta';
 
@@ -104,6 +105,8 @@ export function SecurityPage() {
           {error}
         </Alert>
       ) : null}
+
+      {accessToken ? <PushNotificationsCard accessToken={accessToken} /> : null}
 
       <AppPageStage>
         <AppPageCard title="Data export">
